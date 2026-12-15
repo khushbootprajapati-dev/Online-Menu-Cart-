@@ -22,7 +22,7 @@ const PRODUCTS=[
 {id:21,name:"Hakka Noodles",category:"Noodles",price:169,description:"Wok-tossed noodles with crunchy vegetables.",image:"https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=800&q=85"},
 {id:22,name:"Chicken Noodles",category:"Noodles",price:209,description:"Stir-fried noodles with chicken and vegetables.",image:"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=800&q=85"},
 {id:23,name:"Cheese Pizza",category:"Pizza",price:279,description:"A cheesy favourite with a golden crust.",image:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=800&q=85"},
-{id:24,name:"BBQ Chicken Pizza",category:"Pizza",price:349,description:"Chicken, smoky barbecue sauce and melted cheese.",image:"https://images.unsplash.com/photo-1594007654729-407 อ?w=800&q=85"},
+{id:24,name:"BBQ Chicken Pizza",category:"Pizza",price:349,description:"Chicken, smoky barbecue sauce and melted cheese.",image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=85"},
 {id:25,name:"Chicken Burger",category:"Burger",price:229,description:"Crispy chicken patty with fresh lettuce.",image:"https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=800&q=85"},
 {id:26,name:"Paneer Butter Masala",category:"Indian",price:249,description:"Paneer cubes in a rich creamy tomato gravy.",image:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800&q=85"},
 {id:27,name:"Chole Bhature",category:"Indian",price:169,description:"Fluffy bhature served with spicy chickpea curry.",image:"https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=800&q=85"},
