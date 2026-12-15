@@ -1,7 +1,7 @@
 const PRODUCTS=[
 {id:1,name:"Margherita Pizza",category:"Pizza",price:249,description:"Classic cheese, tomato and fresh basil.",image:"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&q=85"},
 {id:2,name:"Classic Burger",category:"Burger",price:179,description:"A juicy veggie patty with crisp lettuce.",image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=85"},
-{id:3,name:"Chicken Biryani",category:"Biryani",price:229,description:"Fragrant rice with aromatic spices.",image:"https://images.pexels.com/photos/4224312/pexels-photo-4224312.jpeg?auto=compress&cs=tinysrgb&w=900"},
+{id:3,name:"Chicken Biryani",category:"Biryani",price:229,description:"Fragrant rice with aromatic spices.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Hyderabad%20Chicken%20Dum%20Biryani.jpg?width=900"},
 {id:4,name:"Farmhouse Pizza",category:"Pizza",price:299,description:"Loaded with colourful fresh vegetables.",image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=85"},
 {id:5,name:"Crispy Burger",category:"Burger",price:199,description:"Crunchy patty with a delicious special sauce.",image:"https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&q=85"},
 {id:6,name:"Paneer Biryani",category:"Biryani",price:209,description:"A flavourful vegetarian biryani.",image:"https://images.unsplash.com/photo-1789992252165-28c05878c442?auto=format&fit=crop&w=800&q=85"}];
