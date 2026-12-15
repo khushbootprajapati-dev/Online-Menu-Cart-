@@ -4,7 +4,19 @@ const PRODUCTS=[
 {id:3,name:"Chicken Biryani",category:"Biryani",price:229,description:"Fragrant rice with aromatic spices.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Hyderabad%20Chicken%20Dum%20Biryani.jpg?width=900"},
 {id:4,name:"Farmhouse Pizza",category:"Pizza",price:299,description:"Loaded with colourful fresh vegetables.",image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=85"},
 {id:5,name:"Crispy Burger",category:"Burger",price:199,description:"Crunchy patty with a delicious special sauce.",image:"https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&q=85"},
-{id:6,name:"Paneer Biryani",category:"Biryani",price:209,description:"A flavourful vegetarian biryani.",image:"https://images.unsplash.com/photo-1789992252165-28c05878c442?auto=format&fit=crop&w=800&q=85"}];
+{id:6,name:"Paneer Biryani",category:"Biryani",price:209,description:"A flavourful vegetarian biryani.",image:"https://images.unsplash.com/photo-1789992252165-28c05878c442?auto=format&fit=crop&w=800&q=85"},
+{id:7,name:"Creamy Alfredo Pasta",category:"Pasta",price:239,description:"Creamy white sauce pasta with herbs.",image:"https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=800&q=85"},
+{id:8,name:"Red Sauce Pasta",category:"Pasta",price:219,description:"Tangy tomato sauce tossed with pasta.",image:"https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800&q=85"},
+{id:9,name:"Veg Hakka Noodles",category:"Chinese",price:169,description:"Stir-fried noodles with crunchy vegetables.",image:"https://images.unsplash.com/photo-1585032226651-759b368d7246?w=800&q=85"},
+{id:10,name:"Veg Manchurian",category:"Chinese",price:189,description:"Crispy vegetable balls in a tasty sauce.",image:"https://images.unsplash.com/photo-1625398407796-82650a8c135f?w=800&q=85"},
+{id:11,name:"Masala Dosa",category:"South Indian",price:149,description:"Golden dosa served with chutney and sambar.",image:"https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800&q=85"},
+{id:12,name:"Idli Sambar",category:"South Indian",price:99,description:"Soft idlis with warm sambar and chutney.",image:"https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800&q=85"},
+{id:13,name:"Crispy French Fries",category:"Snacks",price:109,description:"Golden salted fries, crisp and delicious.",image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800&q=85"},
+{id:14,name:"Paneer Tikka",category:"Snacks",price:229,description:"Spiced paneer cubes grilled with peppers.",image:"https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=800&q=85"},
+{id:15,name:"Gulab Jamun",category:"Dessert",price:89,description:"Soft sweet dumplings in fragrant syrup.",image:"https://images.unsplash.com/photo-1666190092159-3f9c4b3b5a4b?w=800&q=85"},
+{id:16,name:"Chocolate Brownie",category:"Dessert",price:129,description:"Rich chocolate brownie for a sweet finish.",image:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800&q=85"},
+{id:17,name:"Cold Coffee",category:"Drinks",price:119,description:"Chilled creamy coffee.",image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=85"},
+{id:18,name:"Fresh Lemonade",category:"Drinks",price:79,description:"Refreshing lemon drink served chilled.",image:"https://images.unsplash.com/photo-1513558161293-c해서?w=800&q=85"}];
 const CART_KEY="onlineMenuCart",money=n=>"₹"+Number(n).toFixed(2);
 function getCart(){try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch{return[]}}
 function saveCart(cart){localStorage.setItem(CART_KEY,JSON.stringify(cart));updateCartCount()}
