@@ -16,7 +16,7 @@ const PRODUCTS=[
 {id:15,name:"Gulab Jamun",category:"Dessert",price:89,description:"Soft sweet dumplings in fragrant syrup.",image:"https://images.unsplash.com/photo-1666190092159-3f9c4b3b5a4b?w=800&q=85"},
 {id:16,name:"Chocolate Brownie",category:"Dessert",price:129,description:"Rich chocolate brownie for a sweet finish.",image:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800&q=85"},
 {id:17,name:"Cold Coffee",category:"Drinks",price:119,description:"Chilled creamy coffee.",image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=85"},
-{id:18,name:"Fresh Lemonade",category:"Drinks",price:79,description:"Refreshing lemon drink served chilled.",image:"https://images.unsplash.com/photo-1513558161293-c해서?w=800&q=85"}];
+{id:18,name:"Fresh Lemonade",category:"Drinks",price:79,description:"Refreshing lemon drink served chilled.",image:"https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=800&q=85"}];
 const CART_KEY="onlineMenuCart",money=n=>"₹"+Number(n).toFixed(2);
 function getCart(){try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch{return[]}}
 function saveCart(cart){localStorage.setItem(CART_KEY,JSON.stringify(cart));updateCartCount()}
