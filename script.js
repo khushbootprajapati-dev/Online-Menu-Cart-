@@ -16,7 +16,19 @@ const PRODUCTS=[
 {id:15,name:"Gulab Jamun",category:"Dessert",price:89,description:"Soft sweet dumplings in fragrant syrup.",image:"https://images.unsplash.com/photo-1666190092159-3f9c4b3b5a4b?w=800&q=85"},
 {id:16,name:"Chocolate Brownie",category:"Dessert",price:129,description:"Rich chocolate brownie for a sweet finish.",image:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800&q=85"},
 {id:17,name:"Cold Coffee",category:"Drinks",price:119,description:"Chilled creamy coffee.",image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=85"},
-{id:18,name:"Fresh Lemonade",category:"Drinks",price:79,description:"Refreshing lemon drink served chilled.",image:"https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=800&q=85"}];
+{id:18,name:"Fresh Lemonade",category:"Drinks",price:79,description:"Refreshing lemon drink served chilled.",image:"https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=800&q=85"},
+{id:19,name:"Veg Chow Mein",category:"Noodles",price:159,description:"Classic street-style noodles with fresh vegetables.",image:"https://images.unsplash.com/photo-1585032226651-759b368d7246?w=800&q=85"},
+{id:20,name:"Schezwan Noodles",category:"Noodles",price:179,description:"Spicy noodles tossed in bold Schezwan sauce.",image:"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=800&q=85"},
+{id:21,name:"Hakka Noodles",category:"Noodles",price:169,description:"Wok-tossed noodles with crunchy vegetables.",image:"https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=800&q=85"},
+{id:22,name:"Chicken Noodles",category:"Noodles",price:209,description:"Stir-fried noodles with chicken and vegetables.",image:"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=800&q=85"},
+{id:23,name:"Cheese Pizza",category:"Pizza",price:279,description:"A cheesy favourite with a golden crust.",image:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=800&q=85"},
+{id:24,name:"BBQ Chicken Pizza",category:"Pizza",price:349,description:"Chicken, smoky barbecue sauce and melted cheese.",image:"https://images.unsplash.com/photo-1594007654729-407 อ?w=800&q=85"},
+{id:25,name:"Chicken Burger",category:"Burger",price:229,description:"Crispy chicken patty with fresh lettuce.",image:"https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=800&q=85"},
+{id:26,name:"Paneer Butter Masala",category:"Indian",price:249,description:"Paneer cubes in a rich creamy tomato gravy.",image:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800&q=85"},
+{id:27,name:"Chole Bhature",category:"Indian",price:169,description:"Fluffy bhature served with spicy chickpea curry.",image:"https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=800&q=85"},
+{id:28,name:"Veg Fried Rice",category:"Chinese",price:159,description:"Wok-fried rice with mixed vegetables.",image:"https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800&q=85"},
+{id:29,name:"Spring Rolls",category:"Chinese",price:149,description:"Crispy rolls filled with seasoned vegetables.",image:"https://images.unsplash.com/photo-1548507200-9a5c5d8a5f1e?w=800&q=85"},
+{id:30,name:"Mango Milkshake",category:"Drinks",price:129,description:"A chilled creamy mango shake.",image:"https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=800&q=85"}];
 const CART_KEY="onlineMenuCart",money=n=>"₹"+Number(n).toFixed(2);
 function getCart(){try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch{return[]}}
 function saveCart(cart){localStorage.setItem(CART_KEY,JSON.stringify(cart));updateCartCount()}
