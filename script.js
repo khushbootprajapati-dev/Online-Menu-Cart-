@@ -18,7 +18,7 @@ const PRODUCTS=[
 {id:17,name:"Cold Coffee",category:"Drinks",price:119,description:"Chilled creamy coffee.",image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=85"},
 {id:18,name:"Fresh Lemonade",category:"Drinks",price:79,description:"Refreshing lemon drink served chilled.",image:"https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=800&q=85"},
 {id:19,name:"Veg Chow Mein",category:"Noodles",price:159,description:"Classic street-style noodles with fresh vegetables.",image:"https://images.unsplash.com/photo-1585032226651-759b368d7246?w=800&q=85"},
-{id:20,name:"Schezwan Noodles",category:"Noodles",price:179,description:"Spicy noodles tossed in bold Schezwan sauce.",image:"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=800&q=85"},
+{id:20,name:"Schezwan Noodles",category:"Noodles",price:179,description:"Spicy noodles tossed in bold Schezwan sauce.",image:"images/noodles.webp"},
 {id:21,name:"Hakka Noodles",category:"Noodles",price:169,description:"Wok-tossed noodles with crunchy vegetables.",image:"https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=800&q=85"},
 {id:22,name:"Chicken Noodles",category:"Noodles",price:209,description:"Stir-fried noodles with chicken and vegetables.",image:"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=800&q=85"},
 {id:23,name:"Cheese Pizza",category:"Pizza",price:279,description:"A cheesy favourite with a golden crust.",image:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=800&q=85"},
