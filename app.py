@@ -59,14 +59,14 @@ class Feedback(db.Model):
 PAGE="""<!doctype html><meta name=viewport content='width=device-width,initial-scale=1'><title>Online Menu Cart</title><style>
 body{margin:0;background:#fff7f9;color:#30252b;font:16px Arial}header,main{padding:18px max(5%,calc((100% - 1100px)/2))}header{background:white;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}a{color:#d94f79;font-weight:bold}h1{font-size:42px}.box{background:white;border:1px solid #f1dfe5;border-radius:18px;padding:20px;margin:18px 0}.hero{background:#ffe7ee}.filters{display:flex;gap:8px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{border:1px solid #f1dfe5;border-radius:14px;overflow:hidden}.card img{width:100%;height:145px;object-fit:cover}.pad{padding:12px}button{background:#e85e87;color:white;border:0;border-radius:22px;padding:10px 15px;cursor:pointer}select,input,textarea{padding:11px;border:1px solid #f1dfe5;border-radius:8px;margin:6px 0;max-width:100%}.line{display:flex;justify-content:space-between;border-bottom:1px solid #f1dfe5;padding:10px 0}.price{color:#d94f79;font-weight:bold}.muted{color:#766b70}.field{max-width:450px}
 </style><header><b>🍽️ Online Menu Cart</b><nav><a href='#menu'>Menu</a>　<a href='#cart'>Cart (<span id=count>0</span>)</a>　<a href='#track'>Track</a>　<a href='/qr'>Table QR</a>　<a href='/kitchen'>Kitchen</a></nav></header><main>
-<section class='box hero'><h1>Good food, right to your table.</h1><p>Scan your table QR, select food and send the order to the kitchen.</p>Table number <select id=table><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></section>
+<section class='box hero'><h1>Good food, right to your table.</h1><p>Scan your table QR, select food and send the order to the kitchen.</p>Table number <select id=table><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></section>
 <section id=menu class=box><h2>Digital Food Menu</h2><div id=filters class=filters></div><br><div id=products class=grid></div></section>
 <section id=cart class=box><h2>Your Cart</h2><div id=cartItems>Cart is empty.</div><h3 id=total>Total: ₹0</h3></section>
 <section class=box><h2>Checkout & Confirm Order</h2><div class=field><label>Name</label><br><input id=customer placeholder='Your name'><br><label>Phone</label><br><input id=phone placeholder='Phone number'><br><label>Payment</label><br><select id=payment><option>Cash at counter</option><option>Online payment demo</option></select><p class=muted>Online payment is a demo only. No money is collected. Do not enter payment credentials.</p><button onclick=placeOrder()>Confirm Order</button><p id=orderMsg></p></div></section>
 <section id=track class=box><h2>Order Tracking</h2><input id=trackId placeholder='Order number'><button onclick=trackOrder()>Check status</button><p id=trackResult></p></section>
 <section class=box><h2>Rating & Feedback</h2><div class=field><input id=feedbackOrder type=number placeholder='Order number'><br><select id=rating><option value=5>5 - Excellent</option><option value=4>4 - Very good</option><option value=3>3 - Good</option><option value=2>2 - Okay</option><option value=1>1 - Needs improvement</option></select><br><textarea id=comment placeholder='Your feedback'></textarea><br><button onclick=sendFeedback()>Submit feedback</button><p id=feedbackMsg></p></div></section></main>
 <script>
-const products=__PRODUCTS__;let cart=JSON.parse(localStorage.getItem('flaskCart')||'[]'),category='All';let tableParam=new URLSearchParams(location.search).get('table');if(tableParam&&Number(tableParam)>=1&&Number(tableParam)<=7)document.getElementById('table').value=tableParam;
+const products=__PRODUCTS__;let cart=JSON.parse(localStorage.getItem('flaskCart')||'[]'),category='All';let tableParam=new URLSearchParams(location.search).get('table');if(tableParam&&Number(tableParam)>=1&&Number(tableParam)<=10)document.getElementById('table').value=tableParam;
 const categories=['All',...new Set(products.map(p=>p.category))];function money(n){return '₹'+Number(n).toFixed(2)}
 function draw(){document.getElementById('filters').innerHTML=categories.map(c=>'<button onclick="category='+JSON.stringify(c)+';draw()">'+c+'</button>').join('');document.getElementById('products').innerHTML=products.filter(p=>category==='All'||p.category===category).map(p=>'<article class=card><img src="'+p.image+'" alt="'+p.name+'" onerror="this.src=\'https://placehold.co/600x400?text=Food\'"><div class=pad><h3>'+p.name+'</h3><p class=muted>'+p.description+'</p><b class=price>'+money(p.price)+'</b> <button onclick=add('+p.id+')>Add +</button></div></article>').join('');drawCart()}
 function add(id){let x=cart.find(i=>i.id===id);if(x)x.qty++;else cart.push({id:id,qty:1});save()}
@@ -87,7 +87,7 @@ def menu_api():return jsonify(PRODUCTS)
 def create_order():
  d=request.get_json(silent=True) or {};name=str(d.get("customer_name","")).strip();phone=str(d.get("phone","")).strip();table=d.get("table_no");items=d.get("items",[])
  if not name or not phone or not phone.replace("+","").replace(" ","").isdigit():return jsonify(error="Enter a valid name and phone number."),400
- if not isinstance(table,int) or table not in range(1,8) or not isinstance(items,list) or not items:return jsonify(error="Choose table 1–7 and add food."),400
+ if not isinstance(table,int) or table not in range(1,11) or not isinstance(items,list) or not items:return jsonify(error="Choose table 1–10 and add food."),400
  clean=[];total=0
  for item in items:
   p=next((x for x in PRODUCTS if x["id"]==item.get("id")),None);q=item.get("qty")
@@ -110,11 +110,11 @@ def feedback():
  db.session.add(Feedback(order_id=oid,rating=rating,comment=str(d.get("comment",""))[:500]));db.session.commit();return jsonify(message="Feedback saved."),201
 @app.get("/qr/<int:n>.png")
 def qr_png(n):
- if n not in range(1,8):abort(404)
+ if n not in range(1,11):abort(404)
  base=os.getenv("PUBLIC_BASE_URL",request.url_root.rstrip("/"));out=BytesIO();qrcode.make(base+"/?table="+str(n)).save(out,format="PNG");out.seek(0);return send_file(out,mimetype="image/png")
 @app.get("/qr")
 def qr_page():
- cards="".join('<article><h3>Table '+str(n)+'</h3><img width=180 src=/qr/'+str(n)+'.png></article>' for n in range(1,8))
+ cards="".join('<article><h3>Table '+str(n)+'</h3><img width=180 src=/qr/'+str(n)+'.png></article>' for n in range(1,11))
  return render_template_string('<meta name=viewport content="width=device-width"><style>body{font-family:Arial;background:#fff7f9;padding:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}article{background:white;padding:20px;text-align:center;border-radius:15px}</style><h1>Table QR Codes</h1><p>Print and place each QR on its matching table.</p><div class=grid>'+cards+'</div>')
 def kitchen_ok():return bool(os.getenv("KITCHEN_PIN")) and request.headers.get("X-Kitchen-PIN")==os.getenv("KITCHEN_PIN")
 @app.get("/kitchen")
