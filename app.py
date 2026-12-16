@@ -21,7 +21,7 @@ MENU=[
 (5,"Chicken Biryani","Biryani",229,"Fragrant rice and spices","https://images.unsplash.com/photo-1563379091339-03246963d96c?w=800"),
 (6,"Paneer Biryani","Biryani",209,"Vegetarian biryani","https://images.unsplash.com/photo-1642821373181-696a54913e93?w=800"),
 (7,"Veg Chow Mein","Noodles",159,"Street-style veg noodles","https://images.unsplash.com/photo-1585032226651-759b368d7246?w=800"),
-(8,"Schezwan Noodles","Noodles",179,"Spicy Schezwan noodles","/static/noodles.webp"),
+(8,"Schezwan Noodles","Noodles",179,"Spicy Schezwan noodles","https://images.unsplash.com/photo-1585032226651-759b368d7246?w=800"),
 (9,"Hakka Noodles","Noodles",169,"Wok-tossed noodles","https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=800"),
 (10,"Chicken Noodles","Noodles",209,"Chicken stir-fried noodles","https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=800"),
 (11,"Alfredo Pasta","Pasta",239,"Creamy white sauce pasta","https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=800"),
