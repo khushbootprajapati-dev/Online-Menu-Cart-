@@ -1,24 +1,31 @@
-# Online Menu Cart
+# Online Menu Cart — Flask restaurant ordering system
 
-A responsive restaurant menu and cart demo built with HTML, CSS and vanilla JavaScript.
+The original static GitHub Pages demo is retained. The Flask version starts with app.py.
 
-## Pages
-- `index.html` — home page and popular dishes
-- `menu.html` — menu with Pizza, Burger and Biryani filters
-- `cart.html` — add/remove items, change quantities and view total
-- `checkout.html` — customer details and demo order confirmation
-- `style.css` — shared responsive pink-and-white styling
-- `script.js` — product data, cart and checkout logic
-- `images/` — place your local food photographs here
+## Included workflow
+- QR codes for tables 1–7; scanning selects the matching table.
+- Digital menu, category filters, cart and checkout.
+- Orders saved to SQLite locally; configure DATABASE_URL for MySQL.
+- Cash at counter or online-payment demo placeholder (no real money is collected).
+- PIN-protected kitchen dashboard with Received, Preparing, Ready and Served statuses.
+- Customer order tracking and rating/feedback.
 
-## Run the project
-Open `index.html` in a browser, or use the VS Code Live Server extension.
+## Run locally in VS Code on Windows
+1. Install Python 3.10+ and open this repository in VS Code.
+2. Terminal → New Terminal.
+3. Run: py -m venv .venv
+4. Activate: .venv\\Scripts\\activate
+5. Install: pip install -r requirements.txt
+6. Set a kitchen PIN in PowerShell: $env:KITCHEN_PIN="choose-your-own-pin"
+7. Set a secret: $env:SECRET_KEY="a-long-random-secret"
+8. Run: py app.py
+9. Open http://127.0.0.1:5000
+10. Open /qr for table QR codes and /kitchen for the kitchen dashboard.
 
-## How it works
-Products are stored in the PRODUCTS array in `script.js`. Adding a product saves its ID and quantity in browser localStorage. The cart and checkout pages read that saved data, calculate the total, and let the user submit a demo order.
+The database is created automatically.
 
-## Demo limitation
-Checkout only shows a confirmation in the browser. There is no backend, database, live restaurant order, delivery tracking or payment gateway. Do not enter real payment details.
+## Hosting
+GitHub Pages cannot run Flask or MySQL. Deploy app.py to a Python-capable host. Build command: pip install -r requirements.txt. Start command: gunicorn app:app. Configure SECRET_KEY, KITCHEN_PIN, DATABASE_URL and PUBLIC_BASE_URL. Use a persistent hosted database for production; hosted local SQLite storage may not persist.
 
-## Local food images
-Sample images currently load from remote image URLs. To use your own images, upload `pizza.jpg`, `burger.jpg`, and `biryani.jpg` into `images/` and change the corresponding image paths in `script.js`.
+## Payment note
+Online payment is a demo placeholder only. No card or UPI details are requested and no money is collected. Do not enter real payment credentials.
