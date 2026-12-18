@@ -26,7 +26,7 @@ MENU=[
 (10,"Chicken Noodles","Noodles",209,"Chicken stir-fried noodles","https://www.thambiskitchen.co.uk/cdn/shop/files/ChickenNoodles.png?v=1699356513"),
 (11,"Alfredo Pasta","Pasta",239,"Creamy white sauce pasta","https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=800"),
 (12,"Red Sauce Pasta","Pasta",219,"Tangy tomato pasta","https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800"),
-(13,"Veg Manchurian","Chinese",189,"Vegetable balls in sauce","https://commons.wikimedia.org/wiki/Special:FilePath/Vegetable_manchurian.jpg?width=900"),
+(13,"Veg Manchurian","Chinese",189,"Vegetable balls in sauce","https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=900&q=85"),
 (14,"Veg Fried Rice","Chinese",159,"Fried rice with vegetables","https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800"),
 (15,"Masala Dosa","South Indian",149,"Dosa with chutney and sambar","https://commons.wikimedia.org/wiki/Special:FilePath/MasalaDosa.jpg?width=900"),
 (16,"Idli Sambar","South Indian",99,"Soft idlis and sambar","https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800"),
