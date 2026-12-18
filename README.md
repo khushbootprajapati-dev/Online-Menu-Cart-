@@ -1,31 +1,52 @@
-# Online Menu Cart — Flask restaurant ordering system
+# DORA · Smart Restaurant
 
-The original static GitHub Pages demo is retained. The Flask version starts with app.py.
+**Scan. Order. Enjoy.**
 
-## Included workflow
-- QR codes for tables 1–7; scanning selects the matching table.
-- Digital menu, category filters, cart and checkout.
-- Orders saved to SQLite locally; configure DATABASE_URL for MySQL.
-- Cash at counter or online-payment demo placeholder (no real money is collected).
-- PIN-protected kitchen dashboard with Received, Preparing, Ready and Served statuses.
-- Customer order tracking and rating/feedback.
+DORA is a restaurant ordering and management student project. This repository contains a static GitHub Pages front-end and a Flask-powered restaurant workflow.
 
-## Run locally in VS Code on Windows
-1. Install Python 3.10+ and open this repository in VS Code.
-2. Terminal → New Terminal.
-3. Run: py -m venv .venv
-4. Activate: .venv\\Scripts\\activate
-5. Install: pip install -r requirements.txt
-6. Set a kitchen PIN in PowerShell: $env:KITCHEN_PIN="choose-your-own-pin"
-7. Set a secret: $env:SECRET_KEY="a-long-random-secret"
-8. Run: py app.py
-9. Open http://127.0.0.1:5000
-10. Open /qr for table QR codes and /kitchen for the kitchen dashboard.
+## Customer features
+- Premium dark charcoal theme with orange-red highlights.
+- Responsive homepage, menu, cart and checkout pages.
+- 30 food and drink choices with category filters and search.
+- Separate Chicken Biryani and Paneer Biryani dishes.
+- Add to cart, change quantity, remove items and calculate totals.
+- Flask ordering API, table selection, order tracking and feedback.
+- QR codes for all 10 restaurant tables.
 
-The database is created automatically.
+## Restaurant management
+- Kitchen dashboard with Received, Preparing, Ready and Served order statuses.
+- Staff console and floor overview for 10 tables.
+- SQLite database created automatically for local use.
+- Optional hosted database through DATABASE_URL.
+
+## View the static website
+After GitHub Pages is enabled for the main branch and root folder, open:
+https://khushbootprajapati-dev.github.io/Online-Menu-Cart-/
+
+GitHub Pages can display the static front-end only. It cannot run Flask, save orders to the restaurant database or operate the kitchen/floor dashboards.
+
+## Run Flask locally in VS Code (Windows)
+1. Open the downloaded repository folder in VS Code.
+2. Open Terminal → New Terminal.
+3. Create the virtual environment: `py -m venv .venv`
+4. Install packages: `..venv\Scripts\python.exe -m pip install -r requirements.txt`
+5. Set a kitchen PIN: `$env:KITCHEN_PIN="choose-your-own-pin"`
+6. Start the server: `..venv\Scripts\python.exe app.py`
+7. Open `http://127.0.0.1:5000`.
+
+Run all commands from the repository folder. PowerShell activation is not required.
+
+## Flask routes
+- `/` — DORA ordering website
+- `/api/menu` — menu data
+- `/api/orders` — create an order
+- `/qr` — printable QR codes for tables 1–10
+- `/floor` — table availability overview
+- `/kitchen` — kitchen order dashboard
+- `/staff` — staff console (requires kitchen PIN)
 
 ## Hosting
-GitHub Pages cannot run Flask or MySQL. Deploy app.py to a Python-capable host. Build command: pip install -r requirements.txt. Start command: gunicorn app:app. Configure SECRET_KEY, KITCHEN_PIN, DATABASE_URL and PUBLIC_BASE_URL. Use a persistent hosted database for production; hosted local SQLite storage may not persist.
+GitHub Pages cannot run Flask. To enable live QR ordering and management, deploy the Flask app to a Python-capable host. Configure `SECRET_KEY`, `KITCHEN_PIN`, `DATABASE_URL`, and `PUBLIC_BASE_URL`. Use a persistent hosted database for real deployments.
 
-## Payment note
-Online payment is a demo placeholder only. No card or UPI details are requested and no money is collected. Do not enter real payment credentials.
+## Demo payment notice
+Checkout/payment is a student demonstration only. No money is collected, and no real card or UPI credentials should be entered.
