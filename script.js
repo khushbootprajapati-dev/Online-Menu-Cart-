@@ -29,7 +29,7 @@ const PRODUCTS=[
 {id:28,name:"Veg Fried Rice",category:"Chinese",price:159,description:"Wok-fried rice with mixed vegetables.",image:"https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800&q=85"},
 {id:29,name:"Spring Rolls",category:"Chinese",price:149,description:"Crispy rolls filled with seasoned vegetables.",image:"https://images.unsplash.com/photo-1548507200-9a5c5d8a5f1e?w=800&q=85"},
 {id:30,name:"Mango Milkshake",category:"Drinks",price:129,description:"A chilled creamy mango shake.",image:"https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=800&q=85"}];
-const CART_KEY="onlineMenuCart",money=n=>"₹"+Number(n).toFixed(2);
+const CART_KEY="doraCart",money=n=>"₹"+Number(n).toFixed(2);
 function getCart(){try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch{return[]}}
 function saveCart(cart){localStorage.setItem(CART_KEY,JSON.stringify(cart));updateCartCount()}
 function updateCartCount(){const count=getCart().reduce((s,i)=>s+i.qty,0);document.querySelectorAll(".cart-count").forEach(e=>e.textContent=count)}
