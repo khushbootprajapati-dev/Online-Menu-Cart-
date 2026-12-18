@@ -1,7 +1,7 @@
 const PRODUCTS=[
 {id:1,name:"Margherita Pizza",category:"Pizza",price:249,description:"Classic cheese, tomato and fresh basil.",image:"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&q=85"},
 {id:2,name:"Classic Burger",category:"Burger",price:179,description:"A juicy veggie patty with crisp lettuce.",image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=85"},
-{id:3,name:"Chicken Biryani",category:"Biryani",price:229,description:"Fragrant rice with aromatic spices.",image:"https://images.unsplash.com/photo-1563379091339-03246963d96c?w=800&q=85"},
+{id:3,name:"Chicken Biryani",category:"Biryani",price:229,description:"Fragrant rice with aromatic spices.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/ChickenBiryani.jpg?width=900"},
 {id:4,name:"Farmhouse Pizza",category:"Pizza",price:299,description:"Loaded with colourful fresh vegetables.",image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=85"},
 {id:5,name:"Crispy Burger",category:"Burger",price:199,description:"Crunchy patty with a delicious special sauce.",image:"https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&q=85"},
 {id:6,name:"Paneer Biryani",category:"Biryani",price:209,description:"A flavourful vegetarian biryani.",image:"https://images.pexels.com/photos/9609859/pexels-photo-9609859.jpeg?auto=compress&cs=tinysrgb&w=900"},
@@ -9,14 +9,14 @@ const PRODUCTS=[
 {id:8,name:"Red Sauce Pasta",category:"Pasta",price:219,description:"Tangy tomato sauce tossed with pasta.",image:"https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800&q=85"},
 {id:9,name:"Veg Hakka Noodles",category:"Chinese",price:169,description:"Stir-fried noodles with crunchy vegetables.",image:"https://images.unsplash.com/photo-1585032226651-759b368d7246?w=800&q=85"},
 {id:10,name:"Veg Manchurian",category:"Chinese",price:189,description:"Crispy vegetable balls in a tasty sauce.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Manchurian.jpg?width=900"},
-{id:11,name:"Masala Dosa",category:"South Indian",price:149,description:"Golden dosa served with chutney and sambar.",image:"https://www.ivbistro.com/_next/image?q=75&url=https%3A%2F%2Fdtwaeonhht2im.cloudfront.net%2F27e8d70e1b67e0b7ad8626e7fcc3228d-1.jpg&w=640"},
+{id:11,name:"Masala Dosa",category:"South Indian",price:149,description:"Golden dosa served with chutney and sambar.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/MasalaDosa.jpg?width=900"},
 {id:12,name:"Idli Sambar",category:"South Indian",price:99,description:"Soft idlis with warm sambar and chutney.",image:"https://b.zmtcdn.com/data/pictures/chains/8/21587578/3df0325dd40ec88cc4bd26d70b87e94e.jpg"},
 {id:13,name:"Crispy French Fries",category:"Snacks",price:109,description:"Golden salted fries, crisp and delicious.",image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800&q=85"},
 {id:14,name:"Paneer Tikka",category:"Snacks",price:229,description:"Spiced paneer cubes grilled with peppers.",image:"https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=800&q=85"},
-{id:15,name:"Gulab Jamun",category:"Dessert",price:89,description:"Soft sweet dumplings in fragrant syrup.",image:"https://images.unsplash.com/photo-1666190092159-3f9c4b3b5a4b?w=800&q=85"},
+{id:15,name:"Gulab Jamun",category:"Dessert",price:89,description:"Soft sweet dumplings in fragrant syrup.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Gulab_jamun_sweet.jpg?width=900"},
 {id:16,name:"Chocolate Brownie",category:"Dessert",price:129,description:"Rich chocolate brownie for a sweet finish.",image:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800&q=85"},
 {id:17,name:"Cold Coffee",category:"Drinks",price:119,description:"Chilled creamy coffee.",image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=85"},
-{id:18,name:"Fresh Lemonade",category:"Drinks",price:79,description:"Refreshing lemon drink served chilled.",image:"https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=800&q=85"},
+{id:18,name:"Fresh Lemonade",category:"Drinks",price:79,description:"Refreshing lemon drink served chilled.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Glass_sparkling_lemonade.jpg?width=900"},
 {id:19,name:"Veg Chow Mein",category:"Noodles",price:159,description:"Classic street-style noodles with fresh vegetables.",image:"https://images.unsplash.com/photo-1585032226651-759b368d7246?w=800&q=85"},
 {id:20,name:"Schezwan Noodles",category:"Noodles",price:179,description:"Spicy noodles tossed in bold Schezwan sauce.",image:"https://images.unsplash.com/photo-1585032226651-759b368d7246?w=800&q=85"},
 {id:21,name:"Hakka Noodles",category:"Noodles",price:169,description:"Wok-tossed noodles with crunchy vegetables.",image:"https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=800&q=85"},
@@ -25,9 +25,9 @@ const PRODUCTS=[
 {id:24,name:"BBQ Chicken Pizza",category:"Pizza",price:349,description:"Chicken, smoky barbecue sauce and melted cheese.",image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=85"},
 {id:25,name:"Chicken Burger",category:"Burger",price:229,description:"Crispy chicken patty with fresh lettuce.",image:"https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=800&q=85"},
 {id:26,name:"Paneer Butter Masala",category:"Indian",price:249,description:"Paneer cubes in a rich creamy tomato gravy.",image:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800&q=85"},
-{id:27,name:"Chole Bhature",category:"Indian",price:169,description:"Fluffy bhature served with spicy chickpea curry.",image:"https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=800&q=85"},
+{id:27,name:"Chole Bhature",category:"Indian",price:169,description:"Fluffy bhature served with spicy chickpea curry.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/CHOLE_BHATURE.JPG?width=900"},
 {id:28,name:"Veg Fried Rice",category:"Chinese",price:159,description:"Wok-fried rice with mixed vegetables.",image:"https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800&q=85"},
-{id:29,name:"Spring Rolls",category:"Chinese",price:149,description:"Crispy rolls filled with seasoned vegetables.",image:"https://images.unsplash.com/photo-1548507200-9a5c5d8a5f1e?w=800&q=85"},
+{id:29,name:"Spring Rolls",category:"Chinese",price:149,description:"Crispy rolls filled with seasoned vegetables.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Veg_Spring_Roll.jpg?width=900"},
 {id:30,name:"Mango Milkshake",category:"Drinks",price:129,description:"A chilled creamy mango shake.",image:"https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=800&q=85"}];
 const CART_KEY="doraCart",money=n=>"₹"+Number(n).toFixed(2);
 function getCart(){try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch{return[]}}
