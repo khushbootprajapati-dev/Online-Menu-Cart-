@@ -20,7 +20,7 @@ MENU=[
 (4,"Chicken Burger","Burger",229,"Crispy chicken patty","https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=800"),
 (5,"Chicken Biryani","Biryani",229,"Fragrant rice and spices","https://commons.wikimedia.org/wiki/Special:FilePath/ChickenBiryani.jpg?width=900"),
 (6,"Paneer Biryani","Biryani",209,"Vegetarian biryani","https://images.unsplash.com/photo-1642821373181-696a54913e93?w=800"),
-(7,"Veg Chow Mein","Noodles",159,"Street-style veg noodles","https://chefalarab.com/uploads/chinese-vegetable-chow-mein.webp"),
+(7,"Veg Chow Mein","Noodles",159,"Street-style veg noodles","https://images.pexels.com/photos/3926121/pexels-photo-3926121.jpeg?auto=compress&cs=tinysrgb&w=900"),
 (8,"Schezwan Noodles","Noodles",179,"Spicy Schezwan noodles","https://ghydastuzabzfzpsihkb.supabase.co/storage/v1/object/public/post-images/featured/1769715562304-7pc18.png"),
 (9,"Hakka Noodles","Noodles",169,"Wok-tossed noodles","https://www.ohmyveg.co.uk/wp-content/webp-express/webp-images/uploads/2024/08/hakka-noodles-1200x1200.jpg.webp"),
 (10,"Chicken Noodles","Noodles",209,"Chicken stir-fried noodles","https://www.thambiskitchen.co.uk/cdn/shop/files/ChickenNoodles.png?v=1699356513"),
