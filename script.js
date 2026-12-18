@@ -13,7 +13,7 @@ const PRODUCTS=[
 {id:12,name:"Idli Sambar",category:"South Indian",price:99,description:"Soft idlis with warm sambar and chutney.",image:"https://b.zmtcdn.com/data/pictures/chains/8/21587578/3df0325dd40ec88cc4bd26d70b87e94e.jpg"},
 {id:13,name:"Crispy French Fries",category:"Snacks",price:109,description:"Golden salted fries, crisp and delicious.",image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800&q=85"},
 {id:14,name:"Paneer Tikka",category:"Snacks",price:229,description:"Spiced paneer cubes grilled with peppers.",image:"https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=800&q=85"},
-{id:15,name:"Gulab Jamun",category:"Dessert",price:89,description:"Soft sweet dumplings in fragrant syrup.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Gulab_jamun_sweet.jpg?width=900"},
+{id:15,name:"Gulab Jamun",category:"Dessert",price:89,description:"Soft sweet dumplings in fragrant syrup.",image:"https://images.pexels.com/photos/15014919/pexels-photo-15014919.jpeg?auto=compress&cs=tinysrgb&w=900"},
 {id:16,name:"Chocolate Brownie",category:"Dessert",price:129,description:"Rich chocolate brownie for a sweet finish.",image:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800&q=85"},
 {id:17,name:"Cold Coffee",category:"Drinks",price:119,description:"Chilled creamy coffee.",image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=85"},
 {id:18,name:"Fresh Lemonade",category:"Drinks",price:79,description:"Refreshing lemon drink served chilled.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Glass_sparkling_lemonade.jpg?width=900"},
