@@ -21,3 +21,33 @@
 .featured-section .product-grid .product-card:hover{
   border-color:#ff633d;
 }
+
+/* DORA unified wooden-table menu backdrop */
+.menu-content{
+  position:relative;
+  isolation:isolate;
+  max-width:none;
+  padding-left:max(24px,calc((100% - 1200px)/2));
+  padding-right:max(24px,calc((100% - 1200px)/2));
+  background-color:#654126;
+  background-image:
+    repeating-linear-gradient(2deg,rgba(35,18,8,.18) 0 2px,transparent 2px 13px),
+    repeating-linear-gradient(91deg,rgba(255,220,170,.08) 0 1px,transparent 1px 115px),
+    linear-gradient(115deg,#3b2418 0%,#79502f 24%,#56351f 48%,#8a5b35 72%,#4a2c1b 100%);
+  border-top:1px solid #9a6a42;
+  border-bottom:1px solid #9a6a42;
+}
+.menu-content .menu-toolbar,
+.menu-content .result-count,
+.menu-content #menu-products{position:relative;z-index:1}
+.menu-content .result-count{color:#fff0dc;text-shadow:0 1px 3px #241309}
+.menu-content #menu-products .product-card{
+  background:#211810 !important;
+  border:1px solid #a7794e;
+  box-shadow:0 12px 30px rgba(20,10,4,.38);
+}
+.menu-content #menu-products .product-info{background:#211810 !important}
+.menu-content #menu-products .product-image-wrap{
+  background:#79502f;
+  border-bottom:1px solid #a7794e;
+}
