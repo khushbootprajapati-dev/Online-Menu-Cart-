@@ -8,7 +8,7 @@ const PRODUCTS=[
 {id:7,name:"Creamy Alfredo Pasta",category:"Pasta",price:239,description:"Creamy white sauce pasta with herbs.",image:"https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=800&q=85"},
 {id:8,name:"Red Sauce Pasta",category:"Pasta",price:219,description:"Tangy tomato sauce tossed with pasta.",image:"https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800&q=85"},
 {id:9,name:"Veg Hakka Noodles",category:"Chinese",price:169,description:"Stir-fried noodles with crunchy vegetables.",image:"https://chefalarab.com/uploads/chinese-vegetable-chow-mein.webp"},
-{id:10,name:"Veg Manchurian",category:"Chinese",price:189,description:"Crispy vegetable balls in a tasty sauce.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Vegetable_manchurian.jpg?width=900"},
+{id:10,name:"Veg Manchurian",category:"Chinese",price:189,description:"Crispy vegetable balls in a tasty sauce.",image:"https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=900&q=85"},
 {id:11,name:"Masala Dosa",category:"South Indian",price:149,description:"Golden dosa served with chutney and sambar.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/MasalaDosa.jpg?width=900"},
 {id:12,name:"Idli Sambar",category:"South Indian",price:99,description:"Soft idlis with warm sambar and chutney.",image:"https://b.zmtcdn.com/data/pictures/chains/8/21587578/3df0325dd40ec88cc4bd26d70b87e94e.jpg"},
 {id:13,name:"Crispy French Fries",category:"Snacks",price:109,description:"Golden salted fries, crisp and delicious.",image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800&q=85"},
