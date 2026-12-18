@@ -10,7 +10,7 @@ const PRODUCTS=[
 {id:9,name:"Veg Hakka Noodles",category:"Chinese",price:169,description:"Stir-fried noodles with crunchy vegetables.",image:"https://images.unsplash.com/photo-1585032226651-759b368d7246?w=800&q=85"},
 {id:10,name:"Veg Manchurian",category:"Chinese",price:189,description:"Crispy vegetable balls in a tasty sauce.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Manchurian.jpg?width=900"},
 {id:11,name:"Masala Dosa",category:"South Indian",price:149,description:"Golden dosa served with chutney and sambar.",image:"https://www.ivbistro.com/_next/image?q=75&url=https%3A%2F%2Fdtwaeonhht2im.cloudfront.net%2F27e8d70e1b67e0b7ad8626e7fcc3228d-1.jpg&w=640"},
-{id:12,name:"Idli Sambar",category:"South Indian",price:99,description:"Soft idlis with warm sambar and chutney.",image:"https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800&q=85"},
+{id:12,name:"Idli Sambar",category:"South Indian",price:99,description:"Soft idlis with warm sambar and chutney.",image:"https://b.zmtcdn.com/data/pictures/chains/8/21587578/3df0325dd40ec88cc4bd26d70b87e94e.jpg"},
 {id:13,name:"Crispy French Fries",category:"Snacks",price:109,description:"Golden salted fries, crisp and delicious.",image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800&q=85"},
 {id:14,name:"Paneer Tikka",category:"Snacks",price:229,description:"Spiced paneer cubes grilled with peppers.",image:"https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=800&q=85"},
 {id:15,name:"Gulab Jamun",category:"Dessert",price:89,description:"Soft sweet dumplings in fragrant syrup.",image:"https://images.unsplash.com/photo-1666190092159-3f9c4b3b5a4b?w=800&q=85"},
