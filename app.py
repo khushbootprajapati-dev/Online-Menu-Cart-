@@ -34,7 +34,7 @@ MENU=[
 (18,"Chole Bhature","Indian",169,"Bhature with chickpea curry","https://commons.wikimedia.org/wiki/Special:FilePath/CHOLE_BHATURE.JPG?width=900"),
 (19,"French Fries","Snacks",109,"Golden crispy fries","https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800"),
 (20,"Paneer Tikka","Snacks",229,"Grilled paneer cubes","https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=800"),
-(21,"Gulab Jamun","Dessert",89,"Sweet dumplings in syrup","https://images.pexels.com/photos/15014919/pexels-photo-15014919.jpeg?auto=compress&cs=tinysrgb&w=900"),
+(21,"Gulab Jamun","Dessert",89,"Sweet dumplings in syrup","https://images.pexels.com/photos/37294501/pexels-photo-37294501.jpeg?auto=compress&cs=tinysrgb&w=900"),
 (22,"Chocolate Brownie","Dessert",129,"Rich chocolate brownie","https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800"),
 (23,"Cold Coffee","Drinks",119,"Chilled creamy coffee","https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800"),
 (24,"Fresh Lemonade","Drinks",79,"Refreshing lemon drink","https://commons.wikimedia.org/wiki/Special:FilePath/Glass_sparkling_lemonade.jpg?width=900")
