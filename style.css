@@ -23,3 +23,13 @@
 }
 
 .diet-switch{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 20px}.diet-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:12px 20px;border-radius:30px;font-weight:800;cursor:pointer;transition:.2s}.diet-btn:hover,.diet-btn.active{background:var(--gold);border-color:var(--gold);color:#17130d}.product-image-wrap{position:relative}.diet-badge{position:absolute;left:12px;bottom:12px;padding:6px 10px;border-radius:5px;background:#101512eF;font-size:.68rem;font-weight:900;letter-spacing:.5px}.veg-badge{color:#7ee09a}.nonveg-badge{color:#ff887d}
+
+/* Reliable, visible Veg / Non-Veg menu controls */
+.diet-switch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%;margin:0 0 18px;position:relative;z-index:2}
+.diet-btn{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 18px;border:1px solid var(--line);border-radius:6px;background:#171c18;color:var(--text);font-weight:800;font-size:.84rem;cursor:pointer;pointer-events:auto;touch-action:manipulation;position:relative;z-index:3;transition:background .2s,border-color .2s,transform .2s}
+.diet-btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.diet-btn.active{background:var(--gold);border-color:var(--gold);color:#17130d}
+.diet-badge{position:absolute;left:12px;top:12px;padding:6px 9px;border-radius:4px;font-size:.65rem;font-weight:900;letter-spacing:.4px;z-index:2}
+.veg-badge{background:#d9f4df;color:#176333}
+.nonveg-badge{background:#ffe0dc;color:#9d281d}
+@media(max-width:520px){.diet-switch{gap:7px}.diet-btn{flex:1 1 auto;padding:10px 12px;font-size:.78rem}}
