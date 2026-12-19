@@ -21,3 +21,5 @@
 .featured-section .product-grid .product-card:hover{
   border-color:#ff633d;
 }
+
+.diet-switch{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 20px}.diet-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:12px 20px;border-radius:30px;font-weight:800;cursor:pointer;transition:.2s}.diet-btn:hover,.diet-btn.active{background:var(--gold);border-color:var(--gold);color:#17130d}.product-image-wrap{position:relative}.diet-badge{position:absolute;left:12px;bottom:12px;padding:6px 10px;border-radius:5px;background:#101512eF;font-size:.68rem;font-weight:900;letter-spacing:.5px}.veg-badge{color:#7ee09a}.nonveg-badge{color:#ff887d}
