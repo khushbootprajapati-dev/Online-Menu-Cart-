@@ -28,7 +28,9 @@ const PRODUCTS=[
 {id:27,name:"Chole Bhature",diet:"Veg",category:"Indian",price:169,description:"Fluffy bhature served with spicy chickpea curry.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/CHOLE_BHATURE.JPG?width=900"},
 {id:28,name:"Veg Fried Rice",diet:"Veg",category:"Chinese",price:159,description:"Wok-fried rice with mixed vegetables.",image:"https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800&q=85"},
 {id:29,name:"Spring Rolls",diet:"Veg",category:"Chinese",price:149,description:"Crispy rolls filled with seasoned vegetables.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Veg_Spring_Roll.jpg?width=900"},
-{id:30,name:"Mango Milkshake",diet:"Veg",category:"Drinks",price:129,description:"A chilled creamy mango shake.",image:"https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=800&q=85"}];
+{id:30,name:"Mango Milkshake",diet:"Veg",category:"Drinks",price:129,description:"A chilled creamy mango shake.",image:"https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=800&q=85"},
+{id:31,name:"Egg Biryani",diet:"Non-Veg",category:"Biryani",price:199,description:"Aromatic basmati rice with boiled eggs and fragrant biryani spices.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Egg_Biryani.jpg?width=900"},
+{id:32,name:"Mutton Biryani",diet:"Non-Veg",category:"Biryani",price:299,description:"A rich, flavourful biryani with tender mutton and aromatic spices.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Mutton_Biryani.jpg?width=900"}];
 const CART_KEY="doraCart",money=n=>"₹"+Number(n).toFixed(2);
 function getCart(){try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch{return[]}}
 function saveCart(cart){localStorage.setItem(CART_KEY,JSON.stringify(cart));updateCartCount()}
