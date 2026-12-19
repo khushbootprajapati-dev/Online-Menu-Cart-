@@ -43,7 +43,9 @@ MENU=[
 ,(27,"Spring Rolls","Chinese",149,"Crispy vegetable-filled rolls","https://commons.wikimedia.org/wiki/Special:FilePath/Veg_Spring_Roll.jpg?width=900")
 ,(28,"Mango Milkshake","Drinks",129,"Chilled creamy mango shake","https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=800")
 ,(29,"Chocolate Shake","Drinks",139,"Rich chocolate milkshake","https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=800")
-,(30,"Samosa Chaat","Snacks",119,"Crispy samosa with chutneys and toppings","https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800")]
+,(30,"Samosa Chaat","Snacks",119,"Crispy samosa with chutneys and toppings","https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800"),
+(31,"Egg Biryani","Biryani",199,"Aromatic basmati rice with boiled eggs and fragrant biryani spices","https://commons.wikimedia.org/wiki/Special:FilePath/Egg_Biryani.jpg?width=900"),
+(32,"Mutton Biryani","Biryani",299,"A rich, flavourful biryani with tender mutton and aromatic spices","https://commons.wikimedia.org/wiki/Special:FilePath/Mutton_Biryani.jpg?width=900")]
 PRODUCTS=[{"id":i,"name":n,"category":c,"price":p,"description":d,"image":img} for i,n,c,p,d,img in MENU]
 
 class Order(db.Model):
