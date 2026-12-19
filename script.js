@@ -40,7 +40,16 @@ function addToCart(id,button){const cart=getCart(),item=cart.find(p=>p.id===id);
 function changeQty(id,delta){const cart=getCart(),item=cart.find(p=>p.id===id);if(item)item.qty+=delta;saveCart(cart.filter(p=>p.qty>0));renderCart();renderCheckoutSummary()}
 function removeItem(id){saveCart(getCart().filter(p=>p.id!==id));renderCart();renderCheckoutSummary();showToast("Item removed")}
 function productCard(p){return `<article class="product-card"><div class="product-image-wrap"><img src="${p.image}" alt="${p.name}" loading="lazy" data-food-image><span class="image-heart">♡</span><span class="diet-badge ${p.diet==="Veg"?"veg-badge":"nonveg-badge"}">${p.diet==="Veg"?"🟢 VEG":"🔴 NON-VEG"}</span></div><div class="product-info"><div class="product-top"><h3>${p.name}</h3><span class="price">${money(p.price)}</span></div><p>${p.description}</p><div class="product-actions"><span class="tag">${p.category}</span><button class="btn btn-primary btn-small" onclick="addToCart(${p.id},this)">Add to cart +</button></div></div></article>`}
-function renderProducts(root,items){if(!root)return;if(!items.length){root.innerHTML='<div class="empty-state"><div class="empty-icon">🍽️</div><h3>No dishes found</h3><p>Try another category or search term.</p></div>';return;}root.innerHTML=items.map(productCard).join("");attachImageFallbacks(root)}
+function renderProducts(root,items){
+ if(!root)return;
+ if(!items.length){
+  root.innerHTML='<div class="empty-state"><div class="empty-icon">🍽️</div><h3>No dishes found</h3><p>Try another category or search term.</p></div>';
+  return;
+ }
+ root.innerHTML=items.map(productCard).join("");
+ root.querySelectorAll(".product-card").forEach(card=>card.classList.add("visible"));
+ attachImageFallbacks(root);
+}
 function attachImageFallbacks(root=document){root.querySelectorAll("img[data-food-image]").forEach(img=>{img.addEventListener("error",function(){this.onerror=null;this.src="https://placehold.co/800x500/202721/e9b76b?text=DORA+FOOD";},{once:true});});}
 function subtotalOf(cart){return cart.reduce((s,i)=>{const p=PRODUCTS.find(x=>x.id===i.id);return s+(p?p.price*i.qty:0)},0)}
 function renderCart(){const root=document.getElementById("cart-items");if(!root)return;const cart=getCart().filter(i=>PRODUCTS.some(p=>p.id===i.id)),summary=document.getElementById("cart-summary");if(!cart.length){root.innerHTML='<div class="empty-state"><div class="empty-icon">🛍️</div><h3>Your cart is waiting for treats</h3><p>It is looking a little empty in here. Find something delicious!</p><a class="btn btn-primary" href="menu.html">Explore the menu →</a></div>';summary.hidden=true;return}summary.hidden=false;root.innerHTML=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return `<article class="cart-row"><img src="${p.image}" alt="${p.name}"><div class="cart-product"><h3>${p.name}</h3><p>${money(p.price)} each</p></div><div class="quantity"><button aria-label="Decrease ${p.name}" onclick="changeQty(${p.id},-1)">−</button><strong>${i.qty}</strong><button aria-label="Increase ${p.name}" onclick="changeQty(${p.id},1)">+</button></div><strong class="row-total">${money(p.price*i.qty)}</strong><button class="remove-btn" onclick="removeItem(${p.id})" aria-label="Remove ${p.name}">Remove</button></article>`}).join("");const total=subtotalOf(cart);document.getElementById("cart-subtotal").textContent=money(total);document.getElementById("cart-total").textContent=money(total);attachImageFallbacks(root)}
