@@ -65,7 +65,7 @@ async function placeOrder(e){
  const submit=e.currentTarget.querySelector('button[type="submit"]');
  if(submit){submit.disabled=true;submit.textContent="Placing order…"}
  try{
-  const apiBase=(window.DORA_API_BASE||"").replace(/\\/$/,"");
+  const apiBase=(window.DORA_API_BASE||"").replace(new RegExp("/+$"),"");
   const response=await fetch(apiBase+"/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
   const result=await response.json();
   if(!response.ok)throw new Error(result.error||"Order could not be placed.");
