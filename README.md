@@ -47,8 +47,15 @@ Run all commands from the repository folder. PowerShell activation is not requir
 - `/kitchen` — kitchen order dashboard
 - `/staff` — staff console (requires kitchen PIN)
 
-## Hosting
-GitHub Pages cannot run Flask. To enable live QR ordering and management, deploy the Flask app to a Python-capable host. Configure `SECRET_KEY`, `KITCHEN_PIN`, `DATABASE_URL`, and `PUBLIC_BASE_URL`. Use a persistent hosted database for real deployments.
+## Hosting and backend connection
+GitHub Pages hosts only the static HTML/CSS/JavaScript front end. It cannot run Flask. To enable live order submission, shared order tracking, kitchen updates and staff dashboards:
+1. Deploy `app.py` to a Python-capable host.
+2. Configure `SECRET_KEY`, `KITCHEN_PIN`, `DATABASE_URL`, and `PUBLIC_BASE_URL` on that host.
+3. Open `config.js` and set `window.DORA_API_BASE` to the deployed Flask app base URL (without a trailing slash).
+4. Keep a persistent hosted database configured through `DATABASE_URL`.
+5. Re-deploy the GitHub Pages site after saving `config.js`.
+
+Until the Flask backend is deployed and connected, the static menu/cart can be browsed, but live orders, shared tracking and admin data will not work.
 
 ## Demo payment notice
 Checkout/payment is a student demonstration only. No money is collected, and no real card or UPI credentials should be entered.
