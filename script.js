@@ -59,7 +59,7 @@ async function placeOrder(e){
  e.preventDefault();
  const cart=getCart().filter(i=>PRODUCTS.some(p=>p.id===i.id));
  if(!cart.length)return;
- const data=new FormData(e.currentTarget),tableNo=Number(sessionStorage.getItem("doraTableNo")||new URLSearchParams(location.search).get("table")||"1");
+ const data=new FormData(e.currentTarget),tableNo=Number(sessionStorage.getItem("doraTableNo")||data.get("table_no")||new URLSearchParams(location.search).get("table")||"1");
  const payload={table_no:tableNo,customer_name:String(data.get("name")||"").trim(),phone:String(data.get("phone")||"").trim(),payment_method:"Cash at counter",items:cart};
  const panel=document.getElementById("checkout-panel");
  const submit=e.currentTarget.querySelector('button[type="submit"]');
@@ -95,3 +95,4 @@ document.addEventListener("DOMContentLoaded",()=>{updateCartCount();document.que
   }
  });
 })();
+(function(){document.addEventListener("DOMContentLoaded",()=>{const params=new URLSearchParams(location.search),raw=params.get("table"),n=Number(raw);if(Number.isInteger(n)&&n>=1&&n<=10)sessionStorage.setItem("doraTableNo",String(n));const table=Number(sessionStorage.getItem("doraTableNo")||0),select=document.getElementById("table_no"),badge=document.getElementById("dora-table-badge");if(table&&select){select.value=String(table);if(badge){badge.hidden=false;badge.textContent="QR detected · Your table is Table "+table;}}});})();
