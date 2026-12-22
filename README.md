@@ -2,7 +2,7 @@
 
 **Scan. Order. Enjoy.**
 
-DORA is a restaurant ordering and management student project. This repository contains a static GitHub Pages front-end and a Flask-powered restaurant workflow.
+DORA is a restaurant ordering and management student project. This repository contains a static GitHub Pages front-end and a PHP + MySQL backend option (and existing Flask development backend).
 
 ## Customer features
 - Premium dark charcoal theme with orange-red highlights.
@@ -10,7 +10,9 @@ DORA is a restaurant ordering and management student project. This repository co
 - 30 food and drink choices with category filters and search.
 - Separate Chicken Biryani and Paneer Biryani dishes.
 - Add to cart, change quantity, remove items and calculate totals.
-- Flask ordering API, QR table selection, customer order tracking and feedback.
+- QR table selection, customer order tracking and feedback.
+- Optional PHP + MySQL backend in `/backend` for persistent food, table, order and order-detail records.
+- Password-protected PHP admin dashboard at `/backend/admin.php`.
 - Printable QR codes for all 10 restaurant tables (`tables.html`), with automatic table detection.
 
 ## Restaurant management
@@ -47,7 +49,11 @@ Run all commands from the repository folder. PowerShell activation is not requir
 - `/kitchen` — kitchen order dashboard
 - `/staff` — staff console (requires kitchen PIN)
 
-## Hosting and backend connection
+## PHP + MySQL hosting option
+See `backend/README.md` for the database import, PHP upload and GitHub Pages API connection steps. GitHub Pages cannot execute PHP; the PHP API must be hosted separately on a PHP + MySQL provider. Update `config.js` with that backend HTTPS URL.
+
+## Existing Flask development backend
+
 GitHub Pages hosts only the static HTML/CSS/JavaScript front end. It cannot run Flask. To enable live order submission, shared order tracking, kitchen updates and staff dashboards:
 1. Deploy `app.py` to a Python-capable host.
 2. Configure `SECRET_KEY`, `KITCHEN_PIN`, `DATABASE_URL`, and `PUBLIC_BASE_URL` on that host.
