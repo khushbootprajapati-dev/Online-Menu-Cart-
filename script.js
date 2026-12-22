@@ -55,5 +55,43 @@ function subtotalOf(cart){return cart.reduce((s,i)=>{const p=PRODUCTS.find(x=>x.
 function renderCart(){const root=document.getElementById("cart-items");if(!root)return;const cart=getCart().filter(i=>PRODUCTS.some(p=>p.id===i.id)),summary=document.getElementById("cart-summary");if(!cart.length){root.innerHTML='<div class="empty-state"><div class="empty-icon">🛍️</div><h3>Your cart is waiting for treats</h3><p>It is looking a little empty in here. Find something delicious!</p><a class="btn btn-primary" href="menu.html">Explore the menu →</a></div>';summary.hidden=true;return}summary.hidden=false;root.innerHTML=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return `<article class="cart-row"><img src="${p.image}" alt="${p.name}"><div class="cart-product"><h3>${p.name}</h3><p>${money(p.price)} each</p></div><div class="quantity"><button aria-label="Decrease ${p.name}" onclick="changeQty(${p.id},-1)">−</button><strong>${i.qty}</strong><button aria-label="Increase ${p.name}" onclick="changeQty(${p.id},1)">+</button></div><strong class="row-total">${money(p.price*i.qty)}</strong><button class="remove-btn" onclick="removeItem(${p.id})" aria-label="Remove ${p.name}">Remove</button></article>`}).join("");const total=subtotalOf(cart);document.getElementById("cart-subtotal").textContent=money(total);document.getElementById("cart-total").textContent=money(total);attachImageFallbacks(root)}
 function renderCheckoutSummary(){const root=document.getElementById("checkout-summary");if(!root)return;const cart=getCart().filter(i=>PRODUCTS.some(p=>p.id===i.id));if(!cart.length){root.innerHTML='<p class="muted">Your cart is empty. <a class="text-link" href="menu.html">Browse the menu</a>.</p>';const form=document.getElementById("checkout-form");if(form)form.hidden=true;return}root.innerHTML=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return `<div class="summary-line"><span>${p.name} × ${i.qty}</span><strong>${money(p.price*i.qty)}</strong></div>`}).join("")+`<div class="summary-line total"><span>Total</span><span>${money(subtotalOf(cart))}</span></div>`}
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function placeOrder(e){e.preventDefault();if(!getCart().length)return;const data=new FormData(e.currentTarget),orderNo="OMC"+Date.now().toString().slice(-7);document.getElementById("checkout-panel").innerHTML=`<div class="success"><div class="success-icon">🎉</div><span class="eyebrow">THAT'S A WRAP</span><h2>Thank you, ${escapeHtml(data.get("name"))}!</h2><p class="muted">Your sample order has been recorded in this browser.</p><div class="order-number">Order no. ${orderNo}</div><p class="muted">This is a student demo. No payment was collected and no restaurant received this order.</p><a class="btn btn-primary" href="index.html">Back to home ↗</a></div>`;localStorage.removeItem(CART_KEY);updateCartCount()}
+async function placeOrder(e){
+ e.preventDefault();
+ const cart=getCart().filter(i=>PRODUCTS.some(p=>p.id===i.id));
+ if(!cart.length)return;
+ const data=new FormData(e.currentTarget),tableNo=Number(sessionStorage.getItem("doraTableNo")||new URLSearchParams(location.search).get("table")||"1");
+ const payload={table_no:tableNo,customer_name:String(data.get("name")||"").trim(),phone:String(data.get("phone")||"").trim(),payment_method:"Cash at counter",items:cart};
+ const panel=document.getElementById("checkout-panel");
+ const submit=e.currentTarget.querySelector('button[type="submit"]');
+ if(submit){submit.disabled=true;submit.textContent="Placing order…"}
+ try{
+  const apiBase=(window.DORA_API_BASE||"").replace(/\\/$/,"");
+  const response=await fetch(apiBase+"/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||"Order could not be placed.");
+  const items=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {name:p.name,qty:i.qty,price:p.price}}),total=items.reduce((sum,i)=>sum+i.qty*i.price,0);
+  localStorage.setItem("doraLastOrder",JSON.stringify({id:result.id,tableNo,total,items,name:payload.customer_name}));
+  panel.innerHTML=`<div class="success"><div class="success-icon">✓</div><span class="eyebrow">ORDER CONFIRMED</span><h2>Thank you, ${escapeHtml(payload.customer_name)}!</h2><p class="muted">Your order has been sent to DORA.</p><div class="order-number">Order #${result.id} · Table ${tableNo}</div><div class="receipt-lines">${items.map(i=>`<p>${escapeHtml(i.name)} × ${i.qty} <strong>${money(i.price*i.qty)}</strong></p>`).join("")}<hr><p><strong>Total</strong><strong>${money(total)}</strong></p></div><p class="muted">Status: ${escapeHtml(result.status||"Received")}</p><button class="btn btn-primary" type="button" onclick="window.print()">Print bill</button> <a class="btn btn-primary" href="track.html?order=${result.id}">Track order</a></div>`;
+  localStorage.removeItem(CART_KEY);updateCartCount();
+ }catch(error){
+  if(submit){submit.disabled=false;submit.textContent="Place order →"}
+  const message=location.hostname.endsWith("github.io")?"Live ordering needs the Flask backend to be deployed and connected. Your cart is safe; no demo order was created.":error.message;
+  showToast(message);const notice=document.getElementById("order-error");if(notice)notice.textContent=message;else panel.insertAdjacentHTML("afterbegin",'<p id="order-error" class="notice" role="alert"></p>'),document.getElementById("order-error").textContent=message;
+ }
+}
 document.addEventListener("DOMContentLoaded",()=>{updateCartCount();document.querySelectorAll(".current-year").forEach(e=>e.textContent=new Date().getFullYear());const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector(".main-nav");toggle?.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"×":"☰"});renderProducts(document.getElementById("featured-products"),PRODUCTS.slice(0,3));const menuRoot=document.getElementById("menu-products");if(menuRoot){let category="All",diet="All";const refresh=()=>{const term=(document.getElementById("menu-search")?.value||"").trim().toLowerCase();const filtered=PRODUCTS.filter(p=>(diet==="All"||p.diet===diet)&&(category==="All"||p.category===category)&&(`${p.name} ${p.description} ${p.category}`.toLowerCase().includes(term)));renderProducts(menuRoot,filtered);const count=document.getElementById("result-count");if(count)count.textContent=`${filtered.length} delicious choice${filtered.length===1?"":"s"}`};document.querySelectorAll(".diet-btn").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".diet-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");diet=b.dataset.diet;refresh()}));document.querySelectorAll(".filter-btn").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");category=b.dataset.category;refresh()}));document.getElementById("menu-search")?.addEventListener("input",refresh);refresh()}renderCart();renderCheckoutSummary();document.getElementById("checkout-form")?.addEventListener("submit",placeOrder);if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll(".reveal,.product-card,.step-card").forEach(el=>observer.observe(el))}else document.querySelectorAll(".reveal,.product-card,.step-card").forEach(el=>el.classList.add("visible"))});
+/* DORA QR table detection: a table QR opens menu.html?table=1..10 */
+(function(){
+ const params=new URLSearchParams(location.search),raw=params.get("table");
+ const parsed=Number(raw);
+ if(Number.isInteger(parsed)&&parsed>=1&&parsed<=10)sessionStorage.setItem("doraTableNo",String(parsed));
+ const table=Number(sessionStorage.getItem("doraTableNo")||0);
+ if(!table)return;
+ document.addEventListener("DOMContentLoaded",()=>{
+  const hero=document.querySelector(".page-hero");
+  if(hero&&!document.getElementById("dora-table-badge")){
+   const badge=document.createElement("div");badge.id="dora-table-badge";badge.className="notice";badge.textContent="You are ordering from Table "+table+" · QR detected";
+   hero.appendChild(badge);
+  }
+ });
+})();
