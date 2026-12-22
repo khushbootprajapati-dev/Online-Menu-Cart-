@@ -6,6 +6,14 @@ from flask_sqlalchemy import SQLAlchemy
 import qrcode
 
 app=Flask(__name__)
+
+@app.after_request
+def add_cors_headers(response):
+ response.headers["Access-Control-Allow-Origin"]="*"
+ response.headers["Access-Control-Allow-Headers"]="Content-Type, X-Kitchen-PIN"
+ response.headers["Access-Control-Allow-Methods"]="GET, POST, PATCH, OPTIONS"
+ return response
+
 app.config["SECRET_KEY"]=os.getenv("SECRET_KEY","local-demo-change-before-hosting")
 dburl=os.getenv("DATABASE_URL","sqlite:///restaurant.db")
 if dburl.startswith("postgres://"): dburl=dburl.replace("postgres://","postgresql://",1)
@@ -110,7 +118,7 @@ def create_order():
 def get_order(oid):
  o=db.session.get(Order,oid)
  if not o:return jsonify(error="Order not found."),404
- return jsonify(id=o.id,table_no=o.table_no,status=o.status,total=o.total)
+ return jsonify(id=o.id,table_no=o.table_no,status=o.status,total=o.total,customer_name=o.customer_name,items=json.loads(o.items_json),payment_method=o.payment_method,created_at=o.created_at.isoformat())
 @app.post("/api/feedback")
 def feedback():
  d=request.get_json(silent=True) or {};oid=d.get("order_id");rating=d.get("rating")
