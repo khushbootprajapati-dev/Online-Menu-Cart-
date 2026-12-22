@@ -10,8 +10,8 @@ DORA is a restaurant ordering and management student project. This repository co
 - 30 food and drink choices with category filters and search.
 - Separate Chicken Biryani and Paneer Biryani dishes.
 - Add to cart, change quantity, remove items and calculate totals.
-- Flask ordering API, table selection, order tracking and feedback.
-- QR codes for all 10 restaurant tables.
+- Flask ordering API, QR table selection, customer order tracking and feedback.
+- Printable QR codes for all 10 restaurant tables (`tables.html`), with automatic table detection.
 
 ## Restaurant management
 - Kitchen dashboard with Received, Preparing, Ready and Served order statuses.
@@ -40,7 +40,9 @@ Run all commands from the repository folder. PowerShell activation is not requir
 - `/` — DORA ordering website
 - `/api/menu` — menu data
 - `/api/orders` — create an order
-- `/qr` — printable QR codes for tables 1–10
+- `/qr` — Flask-generated printable QR codes for tables 1–10
+- `tables.html` — static QR generator for GitHub Pages
+- `track.html` — customer order status page
 - `/floor` — table availability overview
 - `/kitchen` — kitchen order dashboard
 - `/staff` — staff console (requires kitchen PIN)
