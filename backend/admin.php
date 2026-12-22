@@ -36,10 +36,10 @@ if (!empty($_SESSION['dora_admin']) && $pdo) {
 <?php if (empty($_SESSION['dora_admin'])): ?>
 <section class="panel login"><h1>Admin login</h1><p class="muted">Sign in to view incoming restaurant orders.</p><?php if($error!==''): ?><p class="error"><?=h($error)?></p><?php endif; ?><form method="post"><label for="password">Admin password</label><p><input id="password" name="password" type="password" required style="width:100%"></p><button name="login" value="1">Sign in</button></form></section>
 <?php else: ?>
-<div class="row" style="justify-content:space-between"><div><h1>Incoming orders</h1><p class="muted">Latest 200 orders · Refresh to see new orders</p></div><form method="post"><button name="logout" value="1">Log out</button></form></div>
+<div class="row" style="justify-content:space-between"><div><h1>Incoming orders</h1><p class="muted">Latest 200 orders · Automatically refreshes every 20 seconds</p></div><form method="post"><button name="logout" value="1">Log out</button></form></div>
 <?php if($error!==''): ?><p class="error"><?=h($error)?></p><?php endif; ?>
 <?php if(!$orders): ?><section class="panel">No orders yet. New customer orders will appear here.</section><?php endif; ?>
 <?php foreach($orders as $o): $q=$pdo->prepare('SELECT item_name,quantity,unit_price,line_total FROM order_details WHERE order_id=?');$q->execute([$o['id']]);$items=$q->fetchAll(); ?>
 <article class="order"><div class="row" style="justify-content:space-between"><h3>Order #<?=h((string)$o['id'])?> · Table <?=h((string)$o['table_number'])?></h3><strong>₹<?=number_format((float)$o['total'],2)?></strong></div><p><?=h($o['customer_name'])?> · <?=h($o['phone'])?> · <?=h($o['created_at'])?></p><p class="items"><?php foreach($items as $it): ?><?=h($it['item_name'])?> × <?=h((string)$it['quantity'])?> — ₹<?=number_format((float)$it['line_total'],2)?><br><?php endforeach; ?></p><form method="post" class="row"><input type="hidden" name="order_id" value="<?=h((string)$o['id'])?>"><select name="status"><?php foreach(['Received','Preparing','Ready','Served','Cancelled'] as $s): ?><option <?= $o['status']===$s?'selected':'' ?>><?=h($s)?></option><?php endforeach; ?></select><button name="update_status" value="1">Update status</button><span class="muted">Current: <?=h($o['status'])?></span></form></article>
 <?php endforeach; ?>
-<?php endif; ?></main></body></html>
+<?php endif; ?></main><?php if (!empty($_SESSION['dora_admin'])): ?><script>setTimeout(function(){window.location.reload();},20000);</script><?php endif; ?></body></html>
