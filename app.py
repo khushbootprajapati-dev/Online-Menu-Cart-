@@ -15,8 +15,23 @@ def add_cors_headers(response):
  return response
 
 app.config["SECRET_KEY"]=os.getenv("SECRET_KEY","local-demo-change-before-hosting")
-dburl=os.getenv("DATABASE_URL","sqlite:///restaurant.db")
-if dburl.startswith("postgres://"): dburl=dburl.replace("postgres://","postgresql://",1)
+# Use MySQL when DORA_DB_PASSWORD is configured; otherwise keep SQLite for local preview.
+database_url = os.getenv("DATABASE_URL")
+if database_url:
+ dburl=database_url
+ if dburl.startswith("postgres://"): dburl=dburl.replace("postgres://","postgresql://",1)
+elif os.getenv("DORA_DB_PASSWORD"):
+ from sqlalchemy.engine import URL
+ dburl=URL.create(
+  "mysql+pymysql",
+  username=os.getenv("DORA_DB_USER","dora_user"),
+  password=os.environ["DORA_DB_PASSWORD"],
+  host=os.getenv("DORA_DB_HOST","127.0.0.1"),
+  port=int(os.getenv("DORA_DB_PORT","3306")),
+  database=os.getenv("DORA_DB_NAME","dora_restaurant")
+ )
+else:
+ dburl="sqlite:///restaurant.db"
 app.config["SQLALCHEMY_DATABASE_URI"]=dburl
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"]=False
 db=SQLAlchemy(app)
