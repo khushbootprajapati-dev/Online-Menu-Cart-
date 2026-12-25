@@ -66,7 +66,7 @@ async function placeOrder(e){
  if(submit){submit.disabled=true;submit.textContent="Placing order…"}
  try{
   const apiBase=(window.DORA_API_BASE||"").replace(new RegExp("/+$"),"");
-  const response=await fetch(apiBase+"/orders.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  const response=await fetch(apiBase+"/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
   const result=await response.json();
   if(!response.ok)throw new Error(result.error||"Order could not be placed.");
   const items=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {name:p.name,qty:i.qty,price:p.price}}),total=items.reduce((sum,i)=>sum+i.qty*i.price,0);
