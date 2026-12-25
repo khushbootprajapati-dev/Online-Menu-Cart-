@@ -130,3 +130,24 @@ body{background:radial-gradient(ellipse at 82% 8%,#243b65 0,transparent 34%),rad
 .nav-cta,.btn-outline{transition:all .25s ease}
 .product-card{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease,opacity .6s ease}
 @media(prefers-reduced-motion:reduce){.hero-image-frame,.hero-sticker,.hero-orbit,.hero-star,.hero:before{animation:none!important}}
+
+/* DORA premium motion polish */
+.product-card{transform:translateY(0);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .4s}
+.product-card:hover{transform:translateY(-9px)}
+.product-image-wrap{overflow:hidden}
+.product-image-wrap img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s}
+.product-card:hover .product-image-wrap img{transform:scale(1.09);filter:saturate(1.16) brightness(1.06)}
+.btn,.filter-btn,.diet-btn{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.btn-primary:hover{transform:translateY(-3px)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.dora-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at center,#1a2c49 0,#070d1b 68%);transition:opacity .7s ease,visibility .7s ease}
+.dora-intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.dora-intro-inner{text-align:center;animation:introRise .8s ease both}
+.dora-intro-mark{width:88px;height:88px;margin:0 auto 18px;display:grid;place-items:center;border:1px solid #f3d99a;border-radius:26px;background:linear-gradient(145deg,#f5dfa5,#bd914d);color:#101a2d;font:800 3rem 'Playfair Display',serif;box-shadow:0 0 55px #d8b56d44}
+.dora-intro-title{font:800 2rem 'Playfair Display',serif;letter-spacing:.28em;color:#f7f3e9}
+.dora-intro-sub{font-size:.68rem;letter-spacing:.28em;color:#f3d99a}
+.dora-intro-line{height:2px;width:150px;margin:22px auto 0;background:linear-gradient(90deg,transparent,#f3d99a,transparent);animation:introLine 1.3s ease-in-out infinite}
+@keyframes introRise{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes introLine{0%,100%{transform:scaleX(.45);opacity:.45}50%{transform:scaleX(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.dora-intro,.dora-intro-inner,.dora-intro-line{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
