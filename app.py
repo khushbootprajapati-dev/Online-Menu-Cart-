@@ -180,3 +180,20 @@ def update_status(oid):
  o.status=status;db.session.commit();return jsonify(id=o.id,status=o.status)
 with app.app_context():db.create_all()
 if __name__=="__main__":app.run(host="0.0.0.0",port=int(os.getenv("PORT",5000)))
+
+
+# Protected admin dashboard APIs. Configure ADMIN_PIN in the hosting environment.
+def admin_ok():
+ return bool(os.getenv("ADMIN_PIN")) and request.headers.get("X-Admin-PIN")==os.getenv("ADMIN_PIN")
+
+@app.get("/api/admin/summary")
+def admin_summary():
+ if not admin_ok(): return jsonify(error="Admin access denied. Configure ADMIN_PIN on the server."),403
+ orders=Order.query.order_by(Order.created_at.desc()).all()
+ return jsonify(total_orders=len(orders),sales=round(sum(o.total for o in orders if o.status=="Served"),2),pending=sum(1 for o in orders if o.status!="Served"),orders=[{"id":o.id,"table_no":o.table_no,"customer_name":o.customer_name,"total":o.total,"status":o.status,"created_at":o.created_at.isoformat(),"items":json.loads(o.items_json)} for o in orders[:100]])
+
+@app.get("/api/admin/feedback")
+def admin_feedback():
+ if not admin_ok(): return jsonify(error="Admin access denied."),403
+ rows=Feedback.query.order_by(Feedback.id.desc()).limit(100).all()
+ return jsonify([{"order_id":f.order_id,"rating":f.rating,"comment":f.comment} for f in rows])
