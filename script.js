@@ -96,3 +96,14 @@ document.addEventListener("DOMContentLoaded",()=>{updateCartCount();document.que
  });
 })();
 (function(){document.addEventListener("DOMContentLoaded",()=>{const params=new URLSearchParams(location.search),raw=params.get("table"),n=Number(raw);if(Number.isInteger(n)&&n>=1&&n<=10)sessionStorage.setItem("doraTableNo",String(n));const table=Number(sessionStorage.getItem("doraTableNo")||0),select=document.getElementById("table_no"),badge=document.getElementById("dora-table-badge");if(table&&select){select.value=String(table);if(badge){badge.hidden=false;badge.textContent="QR detected · Your table is Table "+table;}}});})();
+/* DORA welcome intro on home page, shown once per browser session */
+document.addEventListener("DOMContentLoaded",()=>{
+ if(location.pathname.endsWith("/")||location.pathname.endsWith("/index.html")){
+  if(!sessionStorage.getItem("doraIntroSeen")){
+   const intro=document.createElement("div");intro.className="dora-intro";intro.setAttribute("aria-label","Welcome to DORA");
+   intro.innerHTML='<div class="dora-intro-inner"><div class="dora-intro-mark">D</div><div class="dora-intro-title">DORA</div><div class="dora-intro-sub">SMART RESTAURANT</div><div class="dora-intro-line"></div></div>';
+   document.body.appendChild(intro);
+   window.setTimeout(()=>{intro.classList.add("hide");sessionStorage.setItem("doraIntroSeen","1");window.setTimeout(()=>intro.remove(),800)},1700);
+  }
+ }
+});
