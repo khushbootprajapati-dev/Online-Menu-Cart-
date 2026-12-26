@@ -30,7 +30,16 @@ const PRODUCTS=[
 {id:29,name:"Spring Rolls",diet:"Veg",category:"Chinese",price:149,description:"Crispy rolls filled with seasoned vegetables.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Veg_Spring_Roll.jpg?width=900"},
 {id:30,name:"Mango Milkshake",diet:"Veg",category:"Drinks",price:129,description:"A chilled creamy mango shake.",image:"https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=800&q=85"},
 {id:31,name:"Egg Biryani",diet:"Non-Veg",category:"Biryani",price:199,description:"Aromatic basmati rice with boiled eggs and fragrant biryani spices.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Egg_Biryani.jpg?width=900"},
-{id:32,name:"Mutton Biryani",diet:"Non-Veg",category:"Biryani",price:299,description:"A rich, flavourful biryani with tender mutton and aromatic spices.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Mutton_Biryani.jpg?width=900"}];
+{id:32,name:"Mutton Biryani",diet:"Non-Veg",category:"Biryani",price:299,description:"A rich, flavourful biryani with tender mutton and aromatic spices.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Mutton_Biryani.jpg?width=900"}
+,{id:33,name:"Vanilla Ice Cream",diet:"Veg",category:"Ice Cream",price:79,description:"Classic creamy vanilla ice cream.",image:"https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=800&q=85"}
+,{id:34,name:"Chocolate Ice Cream",diet:"Veg",category:"Ice Cream",price:89,description:"Rich and smooth chocolate ice cream.",image:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800&q=85"}
+,{id:35,name:"Strawberry Ice Cream",diet:"Veg",category:"Ice Cream",price:89,description:"Sweet strawberry ice cream with fruity flavour.",image:"https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=800&q=85"}
+,{id:36,name:"Mango Ice Cream",diet:"Veg",category:"Ice Cream",price:89,description:"Mango-flavoured creamy frozen dessert.",image:"https://images.unsplash.com/photo-1501446529957-6226bd447c46?w=800&q=85"}
+,{id:37,name:"Butterscotch Ice Cream",diet:"Veg",category:"Ice Cream",price:99,description:"Creamy butterscotch with crunchy caramel bits.",image:"https://images.unsplash.com/photo-1505394033641-40c6ad1178d7?w=800&q=85"}
+,{id:38,name:"Coca-Cola",diet:"Veg",category:"Drinks",price:49,description:"Chilled cola soft drink.",image:"https://images.unsplash.com/photo-1554866585-cd94860890b7?w=800&q=85"}
+,{id:39,name:"Sprite",diet:"Veg",category:"Drinks",price:49,description:"Chilled lemon-lime soft drink.",image:"https://images.unsplash.com/photo-1625772299848-391b6aefbantu?w=800&q=85"}
+,{id:40,name:"Fanta Orange",diet:"Veg",category:"Drinks",price:49,description:"Refreshing orange-flavoured soft drink.",image:"https://images.unsplash.com/photo-1624517452488-048692d7d4c0?w=800&q=85"}
+,{id:41,name:"Thums Up",diet:"Veg",category:"Drinks",price:49,description:"Chilled bold cola soft drink.",image:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=800&q=85"}];
 const CART_KEY="doraCart",money=n=>"₹"+Number(n).toFixed(2);
 function getCart(){try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch{return[]}}
 function saveCart(cart){localStorage.setItem(CART_KEY,JSON.stringify(cart));updateCartCount()}
