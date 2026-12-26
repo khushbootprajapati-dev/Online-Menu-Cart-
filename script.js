@@ -43,10 +43,10 @@ const PRODUCTS=[
 ,{id:43,name:"Rasmalai",diet:"Veg",category:"Dessert",price:119,description:"Soft cottage-cheese patties in chilled saffron milk.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Rasmalai-_%20Indian_dessert.JPG?width=900"}
 ,{id:44,name:"Jalebi",diet:"Veg",category:"Dessert",price:79,description:"Crispy golden spirals soaked in sugar syrup.",image:"https://images.unsplash.com/photo-1601303516534-9b8d7f6c2d4b?w=800&q=85"}
 ,{id:45,name:"Kesar Kulfi",diet:"Veg",category:"Dessert",price:99,description:"Traditional creamy kulfi with a hint of saffron.",image:"https://images.unsplash.com/photo-1501446529957-6226bd447c46?w=800&q=85"}
-,{id:46,name:"New York Cheesecake",diet:"Veg",category:"Dessert",price:179,description:"Smooth baked cheesecake on a buttery biscuit base.",image:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=800&q=85"}
+,{id:46,name:"New York Cheesecake",diet:"Veg",category:"Dessert",price:179,description:"Smooth baked cheesecake on a buttery biscuit base.",image:"https://images.unsplash.com/photo-1524351199678-941a58a3df50?w=800&q=85"}
 ,{id:47,name:"Chocolate Donut",diet:"Veg",category:"Dessert",price:99,description:"Soft fluffy donut topped with rich chocolate.",image:"https://images.unsplash.com/photo-1551024506-0efe534a9e6f?w=800&q=85"}
 ,{id:48,name:"Tiramisu",diet:"Veg",category:"Dessert",price:189,description:"Coffee-flavoured layered dessert dusted with cocoa.",image:"https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=800&q=85"}
-,{id:49,name:"Fruit Custard",diet:"Veg",category:"Dessert",price:109,description:"Chilled vanilla custard with seasonal fruit pieces.",image:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800&q=85"}
+,{id:49,name:"Fruit Custard",diet:"Veg",category:"Dessert",price:109,description:"Chilled vanilla custard with seasonal fruit pieces.",image:"https://images.unsplash.com/photo-1517093157656-b9ec6e6b8f5d?w=800&q=85"}
 ,{id:50,name:"Chocolate Lava Cake",diet:"Veg",category:"Dessert",price:149,description:"Warm chocolate cake with a gooey centre.",image:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800&q=85"}];
 const CART_KEY="doraCart",money=n=>"₹"+Number(n).toFixed(2);
 function getCart(){try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch{return[]}}
