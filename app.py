@@ -1,7 +1,7 @@
 import os, json
 from io import BytesIO
 from datetime import datetime
-from flask import Flask, request, jsonify, render_template_string, send_file, abort
+from flask import Flask, request, jsonify, render_template_string, send_file, send_from_directory, abort
 from flask_sqlalchemy import SQLAlchemy
 import qrcode
 
@@ -120,7 +120,13 @@ draw();
 </script>"""
 @app.get("/")
 def home():
- return render_template_string(PAGE.replace("__PRODUCTS__",json.dumps(PRODUCTS)))
+ # Serve the real DORA storefront so Flask preview matches the GitHub Pages design.
+ return send_from_directory(app.root_path,"index.html")
+
+@app.get("/<path:filename>")
+def storefront_files(filename):
+ # Serve the existing HTML, CSS, JavaScript and image files from the project root.
+ return send_from_directory(app.root_path,filename)
 @app.get("/api/menu")
 def menu_api():return jsonify(PRODUCTS)
 @app.post("/api/orders")
