@@ -125,7 +125,9 @@ def home():
 
 @app.get("/<path:filename>")
 def storefront_files(filename):
- # Serve the existing HTML, CSS, JavaScript and image files from the project root.
+ # Serve only public storefront assets; never expose Python, environment or database files.
+ if not filename.lower().endswith((".html",".css",".js",".png",".jpg",".jpeg",".webp",".svg",".ico")):
+  abort(404)
  return send_from_directory(app.root_path,filename)
 @app.get("/api/menu")
 def menu_api():return jsonify(PRODUCTS)
