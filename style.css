@@ -151,3 +151,14 @@ body{background:radial-gradient(ellipse at 82% 8%,#243b65 0,transparent 34%),rad
 @keyframes introRise{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes introLine{0%,100%{transform:scaleX(.45);opacity:.45}50%{transform:scaleX(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.dora-intro,.dora-intro-inner,.dora-intro-line{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+
+/* Fast ordering: persistent cart summary on the menu page */
+.menu-quick-cart{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;width:min(720px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 18px;border:1px solid var(--gold);border-radius:16px;background:rgba(13,24,43,.97);color:var(--text);box-shadow:0 16px 48px #020611bb;backdrop-filter:blur(14px)}
+.menu-quick-cart[hidden]{display:none}
+.menu-quick-cart>span:first-child{display:grid;gap:1px}
+.menu-quick-cart small{color:var(--muted);font-size:.72rem}
+.menu-quick-cart>strong{color:var(--gold);white-space:nowrap}
+.quick-cart-action{background:linear-gradient(135deg,#f1d99b,#bd914d);color:#101a2d;padding:10px 14px;border-radius:10px;font-weight:800;white-space:nowrap}
+body:has(.menu-quick-cart:not([hidden])){padding-bottom:88px}
+@media(max-width:480px){.menu-quick-cart{bottom:10px;padding:11px 12px;gap:9px}.menu-quick-cart small{display:none}.quick-cart-action{padding:9px 10px;font-size:.8rem}}
