@@ -37,8 +37,8 @@ const PRODUCTS=[
 ,{id:36,name:"Mango Ice Cream",diet:"Veg",category:"Ice Cream",price:89,description:"Mango-flavoured creamy frozen dessert.",image:"https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_300%2Ch_300%2Ce_grayscale%2Cc_fit/FOOD_CATALOG/IMAGES/CMS/2025/7/12/6acee1ae-3b64-40ec-9040-824dc60898ca_e29d51f9-99b1-46f3-8bbd-b0ac15bf2405.jpg"}
 ,{id:37,name:"Butterscotch Ice Cream",diet:"Veg",category:"Ice Cream",price:99,description:"Creamy butterscotch with crunchy caramel bits.",image:"https://images.unsplash.com/photo-1505394033641-40c6ad1178d7?w=800&q=85"}
 ,{id:38,name:"Coca-Cola",diet:"Veg",category:"Drinks",price:49,description:"Chilled cola soft drink.",image:"https://images.unsplash.com/photo-1554866585-cd94860890b7?w=800&q=85"}
-,{id:39,name:"Sprite",diet:"Veg",category:"Drinks",price:49,description:"Chilled lemon-lime soft drink.",image:"https://images.unsplash.com/photo-1625772299848-391b6aefbantu?w=800&q=85"}
-,{id:40,name:"Fanta Orange",diet:"Veg",category:"Drinks",price:49,description:"Refreshing orange-flavoured soft drink.",image:"https://images.unsplash.com/photo-1624517452488-048692d7d4c0?w=800&q=85"}
+,{id:39,name:"Sprite",diet:"Veg",category:"Drinks",price:49,description:"Chilled lemon-lime soft drink.",image:"https://www.nutrilovers.de/cdn/shop/articles/Healthy_Sprite_1X1_a2692c5f-b843-430e-a6ec-4a55d60ac418.png?v=1778242803&width=1500"}
+,{id:40,name:"Fanta Orange",diet:"Veg",category:"Drinks",price:49,description:"Refreshing orange-flavoured soft drink.",image:"https://drinkmate-eu.com/cdn/shop/articles/Homemade_Orange_Soda_520x500_23f478e5-f0a4-4141-9e1e-89028233e507_1024x1024.webp?v=1679321968"}
 ,{id:41,name:"Thums Up",diet:"Veg",category:"Drinks",price:49,description:"Chilled bold cola soft drink.",image:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=800&q=85"}];
 const CART_KEY="doraCart",money=n=>"₹"+Number(n).toFixed(2);
 function getCart(){try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch{return[]}}
