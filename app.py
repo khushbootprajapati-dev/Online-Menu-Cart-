@@ -204,7 +204,7 @@ def update_waiter_call(call_id):
  if (request.get_json(silent=True) or {}).get('status')!='Done':return jsonify(error='Invalid status.'),400
  call.status='Done';db.session.commit();return jsonify(id=call.id,status=call.status)
 with app.app_context():db.create_all()
-if __name__=="__main__":app.run(host="0.0.0.0",port=int(os.getenv("PORT",5000)))
+
 
 
 # Protected admin dashboard APIs. Configure ADMIN_PIN in the hosting environment.
@@ -222,3 +222,6 @@ def admin_feedback():
  if not admin_ok(): return jsonify(error="Admin access denied."),403
  rows=Feedback.query.order_by(Feedback.id.desc()).limit(100).all()
  return jsonify([{"order_id":f.order_id,"rating":f.rating,"comment":f.comment} for f in rows])
+
+if __name__=="__main__":
+ app.run(host="0.0.0.0",port=int(os.getenv("PORT",5000)))
