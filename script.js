@@ -39,7 +39,7 @@ const PRODUCTS=[
 ,{id:38,name:"Coca-Cola",diet:"Veg",category:"Drinks",price:49,description:"Chilled cola soft drink.",image:"https://images.unsplash.com/photo-1554866585-cd94860890b7?w=800&q=85"}
 ,{id:39,name:"Sprite",diet:"Veg",category:"Drinks",price:49,description:"Chilled lemon-lime soft drink.",image:"https://www.nutrilovers.de/cdn/shop/articles/Healthy_Sprite_1X1_a2692c5f-b843-430e-a6ec-4a55d60ac418.png?v=1778242803&width=1500"}
 ,{id:40,name:"Fanta Orange",diet:"Veg",category:"Drinks",price:49,description:"Refreshing orange-flavoured soft drink.",image:"https://drinkmate-eu.com/cdn/shop/articles/Homemade_Orange_Soda_520x500_23f478e5-f0a4-4141-9e1e-89028233e507_1024x1024.webp?v=1679321968"}
-,{id:41,name:"Thums Up",diet:"Veg",category:"Drinks",price:49,description:"Chilled bold cola soft drink.",image:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=800&q=85"}];
+,{id:41,name:"Thums Up",diet:"Veg",category:"Drinks",price:49,description:"Chilled bold cola soft drink.",image:"https://www.starquik.com/cdn/shop/files/SQ113285_FOP_5140bc92-9735-435f-9fd1-0681a54be789.jpg?v=1776846262"}];
 const CART_KEY="doraCart",money=n=>"₹"+Number(n).toFixed(2);
 function getCart(){try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch{return[]}}
 function saveCart(cart){localStorage.setItem(CART_KEY,JSON.stringify(cart));updateCartCount()}
