@@ -34,7 +34,7 @@ const PRODUCTS=[
 const CART_KEY="doraCart",money=n=>"₹"+Number(n).toFixed(2);
 function getCart(){try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch{return[]}}
 function saveCart(cart){localStorage.setItem(CART_KEY,JSON.stringify(cart));updateCartCount()}
-function updateCartCount(){const count=getCart().reduce((s,i)=>s+i.qty,0);document.querySelectorAll(".cart-count").forEach(e=>e.textContent=count)}
+function updateCartCount(){const cart=getCart(),count=cart.reduce((s,i)=>s+i.qty,0),total=subtotalOf(cart);document.querySelectorAll(".cart-count").forEach(e=>e.textContent=count);const quick=document.getElementById("menu-quick-cart");if(quick){quick.hidden=count===0;const qcount=document.getElementById("quick-cart-count"),qtotal=document.getElementById("quick-cart-total");if(qcount)qcount.textContent=count+" item"+(count===1?"":"s");if(qtotal)qtotal.textContent=money(total)}}
 function showToast(message){const toast=document.querySelector(".toast");if(!toast)return;toast.textContent=message;toast.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.classList.remove("show"),1900)}
 function addToCart(id,button){const cart=getCart(),item=cart.find(p=>p.id===id);if(item)item.qty++;else cart.push({id,qty:1});saveCart(cart);if(button){button.classList.add("added");button.textContent="Added ✓";setTimeout(()=>{button.classList.remove("added");button.textContent="Add to cart +"},1100)}showToast("Added to your cart ♡")}
 function changeQty(id,delta){const cart=getCart(),item=cart.find(p=>p.id===id);if(item)item.qty+=delta;saveCart(cart.filter(p=>p.qty>0));renderCart();renderCheckoutSummary()}
