@@ -10,7 +10,7 @@ app=Flask(__name__)
 @app.after_request
 def add_cors_headers(response):
  response.headers["Access-Control-Allow-Origin"]="*"
- response.headers["Access-Control-Allow-Headers"]="Content-Type, X-Kitchen-PIN"
+ response.headers["Access-Control-Allow-Headers"]="Content-Type, X-Kitchen-PIN, X-Staff-PIN"
  response.headers["Access-Control-Allow-Methods"]="GET, POST, PATCH, OPTIONS"
  return response
 
@@ -86,6 +86,12 @@ class Feedback(db.Model):
  order_id=db.Column(db.Integer,nullable=False)
  rating=db.Column(db.Integer,nullable=False)
  comment=db.Column(db.String(500),default="")
+class WaiterCall(db.Model):
+ id=db.Column(db.Integer,primary_key=True)
+ table_no=db.Column(db.Integer,nullable=False)
+ message=db.Column(db.String(200),default="Please assist")
+ status=db.Column(db.String(20),default="Pending")
+ created_at=db.Column(db.DateTime,default=datetime.utcnow)
 
 PAGE="""<!doctype html><meta name=viewport content='width=device-width,initial-scale=1'><title>DORA | Smart Restaurant</title><style>
 :root{--bg:#0b0c0b;--panel:#171814;--line:#34352e;--text:#f4f0e8;--muted:#aaa99f;--hot:#f05a32;--gold:#efb75d}
@@ -95,6 +101,7 @@ PAGE="""<!doctype html><meta name=viewport content='width=device-width,initial-s
 <section id=menu class=box><h2>Explore the DORA Menu</h2><div id=filters class=filters></div><br><div id=products class=grid></div></section>
 <section id=cart class=box><h2>Your Cart</h2><div id=cartItems>Cart is empty.</div><h3 id=total>Total: ₹0</h3></section>
 <section class=box><h2>Checkout & Confirm Order</h2><div class=field><label>Name</label><br><input id=customer placeholder='Your name'><br><label>Phone</label><br><input id=phone placeholder='Phone number'><br><label>Payment</label><br><select id=payment><option>Cash at counter</option><option>Online payment demo</option></select><p class=muted>Online payment is a demo only. No money is collected. Do not enter payment credentials.</p><button onclick=placeOrder()>Confirm Order</button><p id=orderMsg></p></div></section>
+<section class=box id=waiter><h2>🔔 Call Waiter</h2><p class=muted>Need help? Send a request to restaurant staff.</p><label>Table number </label><select id=waiterTable><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select> <input id=waiterMessage placeholder='Optional message (e.g. need water)' maxlength=200><button onclick=sendWaiterCall()>Send Request</button><p id=waiterResult></p></section>
 <section id=track class=box><h2>Order Tracking</h2><input id=trackId placeholder='Order number'><button onclick=trackOrder()>Check status</button><p id=trackResult></p></section>
 <section class=box><h2>Rating & Feedback</h2><div class=field><input id=feedbackOrder type=number placeholder='Order number'><br><select id=rating><option value=5>5 - Excellent</option><option value=4>4 - Very good</option><option value=3>3 - Good</option><option value=2>2 - Okay</option><option value=1>1 - Needs improvement</option></select><br><textarea id=comment placeholder='Your feedback'></textarea><br><button onclick=sendFeedback()>Submit feedback</button><p id=feedbackMsg></p></div></section></main>
 <script>
@@ -106,6 +113,7 @@ function qty(id,d){let x=cart.find(i=>i.id===id);if(x)x.qty+=d;cart=cart.filter(
 function save(){localStorage.setItem('flaskCart',JSON.stringify(cart));drawCart()}
 function drawCart(){let sum=0;document.getElementById('count').textContent=cart.reduce((a,x)=>a+x.qty,0);document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>{let p=products.find(x=>x.id===i.id);sum+=p.price*i.qty;return '<div class=line><span>'+p.name+' × '+i.qty+'</span><span>'+money(p.price*i.qty)+' <button onclick=qty('+p.id+',-1)>−</button> <button onclick=qty('+p.id+',1)>+</button></span></div>'}).join(''):'Cart is empty.';document.getElementById('total').textContent='Total: '+money(sum)}
 async function placeOrder(){if(!cart.length)return alert('Add food items first.');let data={table_no:Number(document.getElementById('table').value),customer_name:document.getElementById('customer').value.trim(),phone:document.getElementById('phone').value.trim(),payment_method:document.getElementById('payment').value,items:cart};if(!data.customer_name||!data.phone)return alert('Enter name and phone.');let r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}),d=await r.json();if(!r.ok)return alert(d.error);document.getElementById('orderMsg').textContent='Order #'+d.id+' received. Save this number.';document.getElementById('trackId').value=d.id;document.getElementById('feedbackOrder').value=d.id;cart=[];save()}
+async function sendWaiterCall(){let table_no=Number(document.getElementById('waiterTable').value),message=document.getElementById('waiterMessage').value.trim();let r=await fetch('/api/waiter-calls',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({table_no,message})}),d=await r.json();document.getElementById('waiterResult').textContent=r.ok?'Request sent! Staff will assist shortly. Request #'+d.id:d.error}
 async function trackOrder(){let r=await fetch('/api/orders/'+document.getElementById('trackId').value),d=await r.json();document.getElementById('trackResult').textContent=r.ok?'Order #'+d.id+' • Table '+d.table_no+' • '+d.status:d.error}
 async function sendFeedback(){let data={order_id:Number(document.getElementById('feedbackOrder').value),rating:Number(document.getElementById('rating').value),comment:document.getElementById('comment').value};let r=await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}),d=await r.json();document.getElementById('feedbackMsg').textContent=r.ok?'Thank you for your feedback.':d.error}
 draw();
@@ -158,7 +166,7 @@ def floor_api():
  return jsonify([{"table":n,"active":n in active,"order_id":active[n].id if n in active else None,"status":active[n].status if n in active else "Available"} for n in range(1,11)])
 @app.get("/staff")
 def staff():
- return render_template_string("""<meta name=viewport content="width=device-width"><title>DORA Staff</title><style>body{background:#0b0c0b;color:#f4f0e8;font:15px Arial;padding:24px}.order{background:#191a16;border:1px solid #393a33;border-radius:15px;padding:18px;margin:14px 0}button,input{padding:11px;border-radius:9px;border:1px solid #444;background:#222;color:white}.hot{background:#f05a32;border:0}</style><h1>DORA · Staff Console</h1><p>Enter the kitchen PIN to view and manage incoming orders.</p><input id=pin type=password placeholder="Kitchen PIN"><button onclick=load()>Load orders</button><div id=orders></div><script>async function load(){let p=document.getElementById("pin").value,r=await fetch("/api/kitchen/orders",{headers:{"X-Kitchen-PIN":p}}),d=await r.json();if(!r.ok)return alert(d.error);document.getElementById("orders").innerHTML=d.map(o=>"<div class=order><small>TABLE "+o.table_no+" · ORDER #"+o.id+"</small><h2>"+o.items.map(i=>i.name+" × "+i.qty).join("<br>")+"</h2><b>₹"+o.total+"</b><p>"+o.status+"</p><button class=hot onclick=change("+o.id+",\u0027"+p+"\u0027,\u0027Preparing\u0027)>Send to kitchen</button> <button onclick=change("+o.id+",\u0027"+p+"\u0027,\u0027Ready\u0027)>Mark ready</button> <button onclick=change("+o.id+",\u0027"+p+"\u0027,\u0027Served\u0027)>Served</button></div>").join("")||"No orders yet."}async function change(id,p,s){await fetch("/api/kitchen/orders/"+id,{method:"PATCH",headers:{"Content-Type":"application/json","X-Kitchen-PIN":p},body:JSON.stringify({status:s})});load()}setInterval(()=>{if(document.getElementById("pin").value)load()},8000)</script>""")
+ return render_template_string("""<meta name=viewport content="width=device-width"><title>DORA Staff</title><style>body{background:#0b0c0b;color:#f4f0e8;font:15px Arial;padding:24px}.order{background:#191a16;border:1px solid #393a33;border-radius:15px;padding:18px;margin:14px 0}button,input{padding:11px;border-radius:9px;border:1px solid #444;background:#222;color:white}.hot{background:#f05a32;border:0}</style><h1>DORA · Staff Console</h1><p>Enter the kitchen PIN to view and manage incoming orders.</p><input id=pin type=password placeholder="Kitchen PIN"><button onclick=load()>Load orders</button><div id=orders></div><h2>🔔 Waiter Requests</h2><div id=waiterCalls></div><script>async function loadWaiterCalls(){let p=document.getElementById('pin').value,r=await fetch('/api/waiter-calls',{headers:{'X-Kitchen-PIN':p}}),d=await r.json();if(!r.ok)return;document.getElementById('waiterCalls').innerHTML=d.map(x=>'<div class=order><b>Table '+x.table_no+' · Request #'+x.id+'</b><p>'+x.message+'</p><b>'+x.status+'</b> '+(x.status==='Pending'?'<button onclick="finishWaiterCall('+x.id+',\''+p+'\')">Mark done</button>':'')+'</div>').join('')||'No waiter requests.'}async function finishWaiterCall(id,p){await fetch('/api/waiter-calls/'+id,{method:'PATCH',headers:{'Content-Type':'application/json','X-Kitchen-PIN':p},body:JSON.stringify({status:'Done'})});loadWaiterCalls()}async function load(){let p=document.getElementById("pin").value,r=await fetch("/api/kitchen/orders",{headers:{"X-Kitchen-PIN":p}}),d=await r.json();if(!r.ok)return alert(d.error);loadWaiterCalls();document.getElementById("orders").innerHTML=d.map(o=>"<div class=order><small>TABLE "+o.table_no+" · ORDER #"+o.id+"</small><h2>"+o.items.map(i=>i.name+" × "+i.qty).join("<br>")+"</h2><b>₹"+o.total+"</b><p>"+o.status+"</p><button class=hot onclick=change("+o.id+",\u0027"+p+"\u0027,\u0027Preparing\u0027)>Send to kitchen</button> <button onclick=change("+o.id+",\u0027"+p+"\u0027,\u0027Ready\u0027)>Mark ready</button> <button onclick=change("+o.id+",\u0027"+p+"\u0027,\u0027Served\u0027)>Served</button></div>").join("")||"No orders yet."}async function change(id,p,s){await fetch("/api/kitchen/orders/"+id,{method:"PATCH",headers:{"Content-Type":"application/json","X-Kitchen-PIN":p},body:JSON.stringify({status:s})});load()}setInterval(()=>{if(document.getElementById("pin").value){load();loadWaiterCalls()}},8000)</script>""")
 def kitchen_ok():return bool(os.getenv("KITCHEN_PIN")) and request.headers.get("X-Kitchen-PIN")==os.getenv("KITCHEN_PIN")
 @app.get("/kitchen")
 def kitchen():
@@ -178,6 +186,23 @@ def update_status(oid):
  o=db.session.get(Order,oid)
  if not o:return jsonify(error="Order not found."),404
  o.status=status;db.session.commit();return jsonify(id=o.id,status=o.status)
+@app.post('/api/waiter-calls')
+def create_waiter_call():
+ d=request.get_json(silent=True) or {};table=d.get('table_no');message=str(d.get('message','Please assist')).strip()[:200] or 'Please assist'
+ if not isinstance(table,int) or table not in range(1,11):return jsonify(error='Choose a valid table (1–10).'),400
+ call=WaiterCall(table_no=table,message=message);db.session.add(call);db.session.commit();return jsonify(id=call.id,status=call.status),201
+@app.get('/api/waiter-calls')
+def list_waiter_calls():
+ if not kitchen_ok():return jsonify(error='Staff access denied. Enter the kitchen PIN.'),403
+ rows=WaiterCall.query.order_by(WaiterCall.created_at.desc()).limit(100).all()
+ return jsonify([{'id':x.id,'table_no':x.table_no,'message':x.message,'status':x.status,'created_at':x.created_at.isoformat()} for x in rows])
+@app.patch('/api/waiter-calls/<int:call_id>')
+def update_waiter_call(call_id):
+ if not kitchen_ok():return jsonify(error='Staff access denied.'),403
+ call=db.session.get(WaiterCall,call_id)
+ if not call:return jsonify(error='Request not found.'),404
+ if (request.get_json(silent=True) or {}).get('status')!='Done':return jsonify(error='Invalid status.'),400
+ call.status='Done';db.session.commit();return jsonify(id=call.id,status=call.status)
 with app.app_context():db.create_all()
 if __name__=="__main__":app.run(host="0.0.0.0",port=int(os.getenv("PORT",5000)))
 
