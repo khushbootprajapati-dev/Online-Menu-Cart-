@@ -37,38 +37,57 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"]=False
 db=SQLAlchemy(app)
 
 MENU=[
-(1,"Margherita Pizza","Pizza",249,"Cheese, tomato and basil","https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800"),
-(2,"Farmhouse Pizza","Pizza",299,"Loaded with vegetables","https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800"),
-(3,"Veg Burger","Burger",179,"Veg patty and crisp lettuce","https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800"),
-(4,"Chicken Burger","Burger",229,"Crispy chicken patty","https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=800"),
-(5,"Chicken Biryani","Biryani",229,"Fragrant rice and spices","https://commons.wikimedia.org/wiki/Special:FilePath/ChickenBiryani.jpg?width=900"),
-(6,"Paneer Biryani","Biryani",209,"Vegetarian biryani","https://images.unsplash.com/photo-1642821373181-696a54913e93?w=800"),
-(7,"Veg Chow Mein","Noodles",159,"Street-style veg noodles","https://images.pexels.com/photos/3926121/pexels-photo-3926121.jpeg?auto=compress&cs=tinysrgb&w=900"),
-(8,"Schezwan Noodles","Noodles",179,"Spicy Schezwan noodles","https://ghydastuzabzfzpsihkb.supabase.co/storage/v1/object/public/post-images/featured/1769715562304-7pc18.png"),
-(9,"Hakka Noodles","Noodles",169,"Wok-tossed noodles","https://www.ohmyveg.co.uk/wp-content/webp-express/webp-images/uploads/2024/08/hakka-noodles-1200x1200.jpg.webp"),
-(10,"Chicken Noodles","Noodles",209,"Chicken stir-fried noodles","https://www.thambiskitchen.co.uk/cdn/shop/files/ChickenNoodles.png?v=1699356513"),
-(11,"Alfredo Pasta","Pasta",239,"Creamy white sauce pasta","https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=800"),
-(12,"Red Sauce Pasta","Pasta",219,"Tangy tomato pasta","https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800"),
-(13,"Veg Manchurian","Chinese",189,"Vegetable balls in sauce","https://images.pexels.com/photos/28674530/pexels-photo-28674530.jpeg?auto=compress&cs=tinysrgb&w=900"),
-(14,"Veg Fried Rice","Chinese",159,"Fried rice with vegetables","https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800"),
-(15,"Masala Dosa","South Indian",149,"Dosa with chutney and sambar","https://commons.wikimedia.org/wiki/Special:FilePath/MasalaDosa.jpg?width=900"),
-(16,"Idli Sambar","South Indian",99,"Soft idlis and sambar","https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800"),
-(17,"Paneer Butter Masala","Indian",249,"Paneer in tomato gravy","https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800"),
-(18,"Chole Bhature","Indian",169,"Bhature with chickpea curry","https://commons.wikimedia.org/wiki/Special:FilePath/CHOLE_BHATURE.JPG?width=900"),
-(19,"French Fries","Snacks",109,"Golden crispy fries","https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800"),
-(20,"Paneer Tikka","Snacks",229,"Grilled paneer cubes","https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=800"),
-(21,"Gulab Jamun","Dessert",89,"Sweet dumplings in syrup","https://images.pexels.com/photos/37294501/pexels-photo-37294501.jpeg?auto=compress&cs=tinysrgb&w=900"),
-(22,"Chocolate Brownie","Dessert",129,"Rich chocolate brownie","https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800"),
-(23,"Cold Coffee","Drinks",119,"Chilled creamy coffee","https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800"),
-(24,"Fresh Lemonade","Drinks",79,"Refreshing lemon drink","https://commons.wikimedia.org/wiki/Special:FilePath/Glass_sparkling_lemonade.jpg?width=900")
-,(25,"Cheese Pizza","Pizza",279,"A cheesy favourite with a golden crust","https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=800")
-,(26,"BBQ Chicken Pizza","Pizza",349,"Chicken, smoky barbecue sauce and cheese","https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800")
-,(27,"Spring Rolls","Chinese",149,"Crispy vegetable-filled rolls","https://commons.wikimedia.org/wiki/Special:FilePath/Veg_Spring_Roll.jpg?width=900")
-,(28,"Mango Milkshake","Drinks",129,"Chilled creamy mango shake","https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=800")
-,(29,"Chocolate Shake","Drinks",139,"Rich chocolate milkshake","https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=800")
-,(30,"Samosa Chaat","Snacks",119,"Crispy samosa with chutneys and toppings","https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800"),
-(31,"Egg Biryani","Biryani",199,"Aromatic basmati rice with boiled eggs and fragrant biryani spices","https://commons.wikimedia.org/wiki/Special:FilePath/Egg_Biryani.jpg?width=900"),
-(32,"Mutton Biryani","Biryani",299,"A rich, flavourful biryani with tender mutton and aromatic spices","https://commons.wikimedia.org/wiki/Special:FilePath/Mutton_Biryani.jpg?width=900")]
+(1,'Margherita Pizza','Pizza',249,'Classic cheese, tomato and fresh basil.','https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&q=85'),
+(2,'Classic Burger','Burger',179,'A juicy veggie patty with crisp lettuce.','https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=85'),
+(3,'Chicken Biryani','Biryani',229,'Fragrant rice with aromatic spices.','https://qqvhlbezv15cny5h.public.blob.vercel-storage.com/recipes/chicken-biryani.jpg'),
+(4,'Farmhouse Pizza','Pizza',299,'Loaded with colourful fresh vegetables.','https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=85'),
+(5,'Crispy Burger','Burger',199,'Crunchy patty with a delicious special sauce.','https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&q=85'),
+(6,'Paneer Biryani','Biryani',209,'A flavourful vegetarian biryani.','https://images.pexels.com/photos/9609859/pexels-photo-9609859.jpeg?auto=compress&cs=tinysrgb&w=900'),
+(7,'Creamy Alfredo Pasta','Pasta',239,'Creamy white sauce pasta with herbs.','https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=800&q=85'),
+(8,'Red Sauce Pasta','Pasta',219,'Tangy tomato sauce tossed with pasta.','https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800&q=85'),
+(9,'Veg Hakka Noodles','Chinese',169,'Stir-fried noodles with crunchy vegetables.','https://img.maostreetrestaurant.com/d51/2510/20250290762144.webp'),
+(10,'Veg Manchurian','Chinese',189,'Crispy vegetable balls in a tasty sauce.','https://images.pexels.com/photos/28674530/pexels-photo-28674530.jpeg?auto=compress&cs=tinysrgb&w=900'),
+(11,'Masala Dosa','South Indian',149,'Golden dosa served with chutney and sambar.','https://jaiindiankitchen.com/media/products/masala-dosa-jai-indian-kitchen.jpeg'),
+(12,'Idli Sambar','South Indian',99,'Soft idlis with warm sambar and chutney.','https://b.zmtcdn.com/data/pictures/chains/8/21587578/3df0325dd40ec88cc4bd26d70b87e94e.jpg'),
+(13,'Crispy French Fries','Snacks',109,'Golden salted fries, crisp and delicious.','https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800&q=85'),
+(14,'Paneer Tikka','Snacks',229,'Spiced paneer cubes grilled with peppers.','https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=800&q=85'),
+(15,'Gulab Jamun','Dessert',89,'Soft sweet dumplings in fragrant syrup.','https://images.pexels.com/photos/37294501/pexels-photo-37294501.jpeg?auto=compress&cs=tinysrgb&w=900'),
+(16,'Chocolate Brownie','Dessert',129,'Rich chocolate brownie for a sweet finish.','https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800&q=85'),
+(17,'Cold Coffee','Drinks',119,'Chilled creamy coffee.','https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=85'),
+(18,'Fresh Lemonade','Drinks',79,'Refreshing lemon drink served chilled.','https://commons.wikimedia.org/wiki/Special:FilePath/Glass_sparkling_lemonade.jpg?width=900'),
+(19,'Veg Chow Mein','Noodles',159,'Classic street-style noodles with fresh vegetables.','https://images.pexels.com/photos/3926121/pexels-photo-3926121.jpeg?auto=compress&cs=tinysrgb&w=900'),
+(20,'Schezwan Noodles','Noodles',179,'Spicy noodles tossed in bold Schezwan sauce.','https://ghydastuzabzfzpsihkb.supabase.co/storage/v1/object/public/post-images/featured/1769715562304-7pc18.png'),
+(21,'Hakka Noodles','Noodles',169,'Wok-tossed noodles with crunchy vegetables.','https://www.ohmyveg.co.uk/wp-content/webp-express/webp-images/uploads/2024/08/hakka-noodles-1200x1200.jpg.webp'),
+(22,'Chicken Noodles','Noodles',209,'Stir-fried noodles with chicken and vegetables.','https://www.thambiskitchen.co.uk/cdn/shop/files/ChickenNoodles.png?v=1699356513'),
+(23,'Cheese Pizza','Pizza',279,'A cheesy favourite with a golden crust.','https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=800&q=85'),
+(24,'BBQ Chicken Pizza','Pizza',349,'Chicken, smoky barbecue sauce and melted cheese.','https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=85'),
+(25,'Chicken Burger','Burger',229,'Crispy chicken patty with fresh lettuce.','https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=800&q=85'),
+(26,'Paneer Butter Masala','Indian',249,'Paneer cubes in a rich creamy tomato gravy.','https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800&q=85'),
+(27,'Chole Bhature','Indian',169,'Fluffy bhature served with spicy chickpea curry.','https://dtwaeonhht2im.cloudfront.net/2f815f0942360f9b443acca4f7f3ded1.jpg'),
+(28,'Veg Fried Rice','Chinese',159,'Wok-fried rice with mixed vegetables.','https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800&q=85'),
+(29,'Spring Rolls','Chinese',149,'Crispy rolls filled with seasoned vegetables.','https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/groente_loempia.jpg'),
+(30,'Mango Milkshake','Drinks',129,'A chilled creamy mango shake.','https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=800&q=85'),
+(31,'Egg Biryani','Biryani',199,'Aromatic basmati rice with boiled eggs and fragrant biryani spices.','https://akm-img-a-in.tosshub.com/aajtak/images/story/202202/egg_biryani-sixteen_nine.png'),
+(32,'Mutton Biryani','Biryani',299,'A rich, flavourful biryani with tender mutton and aromatic spices.','https://b.zmtcdn.com/data/dish_photos/dbb/a8cc612144ef1a717fc6ecfcbc421dbb.jpg'),
+(33,'Vanilla Ice Cream','Ice Cream',79,'Classic creamy vanilla ice cream.','https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=800&q=85'),
+(34,'Chocolate Ice Cream','Ice Cream',89,'Rich and smooth chocolate ice cream.','https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800&q=85'),
+(35,'Strawberry Ice Cream','Ice Cream',89,'Sweet strawberry ice cream with fruity flavour.','https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=800&q=85'),
+(36,'Mango Ice Cream','Ice Cream',89,'Mango-flavoured creamy frozen dessert.','https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_300%2Ch_300%2Ce_grayscale%2Cc_fit/FOOD_CATALOG/IMAGES/CMS/2025/7/12/6acee1ae-3b64-40ec-9040-824dc60898ca_e29d51f9-99b1-46f3-8bbd-b0ac15bf2405.jpg'),
+(37,'Butterscotch Ice Cream','Ice Cream',99,'Creamy butterscotch with crunchy caramel bits.','https://images.unsplash.com/photo-1505394033641-40c6ad1178d7?w=800&q=85'),
+(38,'Coca-Cola','Drinks',49,'Chilled cola soft drink.','https://images.unsplash.com/photo-1554866585-cd94860890b7?w=800&q=85'),
+(39,'Sprite','Drinks',49,'Chilled lemon-lime soft drink.','https://www.nutrilovers.de/cdn/shop/articles/Healthy_Sprite_1X1_a2692c5f-b843-430e-a6ec-4a55d60ac418.png?v=1778242803&width=1500'),
+(40,'Fanta Orange','Drinks',49,'Refreshing orange-flavoured soft drink.','https://drinkmate-eu.com/cdn/shop/articles/Homemade_Orange_Soda_520x500_23f478e5-f0a4-4141-9e1e-89028233e507_1024x1024.webp?v=1679321968'),
+(41,'Thums Up','Drinks',49,'Chilled bold cola soft drink.','https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/0000000004912973101.jpg.4a1acea2b3.jpg'),
+(42,'Pepsi','Drinks',49,'Chilled classic Pepsi cola.','https://commons.wikimedia.org/wiki/Special:FilePath/Pepsi_Can.jpg?width=900'),
+(43,'Rasmalai','Dessert',119,'Soft cottage-cheese patties in chilled saffron milk.','https://www.ajantasweets.com/images/carousel/ras-malai.webp'),
+(44,'Jalebi','Dessert',79,'Crispy golden spirals soaked in sugar syrup.','https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Jalebi_Sweet.jpg/960px-Jalebi_Sweet.jpg'),
+(45,'Kesar Falooda','Dessert',99,'Chilled falooda with saffron, milk, vermicelli and nuts.','https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Falooda_with_Kesar_pista.jpg/960px-Falooda_with_Kesar_pista.jpg'),
+(46,'New York Cheesecake','Dessert',179,'Smooth baked cheesecake on a buttery biscuit base.','https://images.unsplash.com/photo-1524351199678-941a58a3df50?w=800&q=85'),
+(47,'Chocolate Donut','Dessert',99,'Soft fluffy donut topped with rich chocolate.','https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Chocolate_Doughnut.jpg/960px-Chocolate_Doughnut.jpg'),
+(48,'Tiramisu','Dessert',189,'Coffee-flavoured layered dessert dusted with cocoa.','https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=800&q=85'),
+(49,'Fruit Custard','Dessert',109,'Chilled vanilla custard with seasonal fruit pieces.','https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Fruit_Custard.jpg/960px-Fruit_Custard.jpg'),
+(50,'Chocolate Lava Cake','Dessert',149,'Warm chocolate cake with a gooey centre.','https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800&q=85')
+]
 PRODUCTS=[{"id":i,"name":n,"category":c,"price":p,"description":d,"image":img} for i,n,c,p,d,img in MENU]
 
 class Order(db.Model):
@@ -149,7 +168,7 @@ def create_order():
 def get_order(oid):
  o=db.session.get(Order,oid)
  if not o:return jsonify(error="Order not found."),404
- return jsonify(id=o.id,table_no=o.table_no,status=o.status,total=o.total,customer_name=o.customer_name,items=json.loads(o.items_json),payment_method=o.payment_method,created_at=o.created_at.isoformat())
+ return jsonify(id=o.id,table_no=o.table_no,status=o.status,total=o.total,created_at=o.created_at.isoformat())
 @app.post("/api/feedback")
 def feedback():
  d=request.get_json(silent=True) or {};oid=d.get("order_id");rating=d.get("rating")
