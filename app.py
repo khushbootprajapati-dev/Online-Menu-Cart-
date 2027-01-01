@@ -83,7 +83,7 @@ MENU=[
 (44,'Jalebi','Dessert',79,'Crispy golden spirals soaked in sugar syrup.','https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Jalebi_Sweet.jpg/960px-Jalebi_Sweet.jpg'),
 (45,'Kesar Falooda','Dessert',99,'Chilled falooda with saffron, milk, vermicelli and nuts.','https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Falooda_with_Kesar_pista.jpg/960px-Falooda_with_Kesar_pista.jpg'),
 (46,'New York Cheesecake','Dessert',179,'Smooth baked cheesecake on a buttery biscuit base.','https://images.unsplash.com/photo-1524351199678-941a58a3df50?w=800&q=85'),
-(47,'Chocolate Donut','Dessert',99,'Soft fluffy donut topped with rich chocolate.','https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Chocolate_Doughnut.jpg/960px-Chocolate_Doughnut.jpg'),
+(47,'Chocolate Donut','Dessert',99,'Soft fluffy donut topped with rich chocolate.','https://images.unsplash.com/photo-1654032391405-e844649afb00?auto=format&fit=crop&fm=jpg&q=85&w=1000'),
 (48,'Tiramisu','Dessert',189,'Coffee-flavoured layered dessert dusted with cocoa.','https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=800&q=85'),
 (49,'Fruit Custard','Dessert',109,'Chilled vanilla custard with seasonal fruit pieces.','https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Fruit_Custard.jpg/960px-Fruit_Custard.jpg'),
 (50,'Chocolate Lava Cake','Dessert',149,'Warm chocolate cake with a gooey centre.','https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800&q=85')
